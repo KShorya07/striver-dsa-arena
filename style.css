@@ -806,3 +806,36 @@ html[data-theme] .revision-btn.on{color:var(--link)!important;background:var(--p
 html[data-theme] ::selection{background:var(--link)!important;color:#fff!important}
 #themeToggle{white-space:nowrap}
 @media(max-width:760px){.top-actions{flex-wrap:wrap}#themeToggle{min-width:auto}}
+
+
+/* Final contrast fix: progress metrics and roadmap topic chips */
+html[data-theme="light"] .top-summary,
+html[data-theme="light"] .top-summary span,
+html[data-theme="light"] .top-summary strong,
+html[data-theme="light"] .top-summary small {
+  color:#1f2328!important;
+  opacity:1!important;
+}
+html[data-theme="light"] .top-summary small { color:#57606a!important; }
+html[data-theme="dark"] .top-summary,
+html[data-theme="dark"] .top-summary span,
+html[data-theme="dark"] .top-summary strong,
+html[data-theme="dark"] .top-summary small {
+  color:#f0f6fc!important;
+  opacity:1!important;
+}
+html[data-theme="dark"] .top-summary small { color:#c2cbd5!important; }
+html[data-theme="light"] .topic-label {
+  display:inline-block;background:#eaf2ff!important;color:#174ea6!important;
+  border:1px solid #b6d4fe!important;border-radius:6px;padding:3px 8px;
+  font-weight:600;opacity:1!important;
+}
+html[data-theme="dark"] .topic-label {
+  display:inline-block;background:#1c3150!important;color:#a5d0ff!important;
+  border:1px solid #34577d!important;border-radius:6px;padding:3px 8px;
+  font-weight:600;opacity:1!important;
+}
+html[data-theme="light"] .workspace-heading h1,
+html[data-theme="light"] .workspace-heading p {color:#1f2328!important}
+html[data-theme="dark"] .workspace-heading h1 {color:#f0f6fc!important}
+html[data-theme="dark"] .workspace-heading p {color:#c2cbd5!important}
