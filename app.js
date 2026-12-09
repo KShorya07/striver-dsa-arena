@@ -29,7 +29,7 @@ function renderActivity(){
  const start=new Date(today);start.setDate(start.getDate()-363);start.setDate(start.getDate()-start.getDay());
  const end=new Date(today);const dates=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))dates.push(new Date(d));
  const max=Math.max(1,...Object.values(counts)),monthLabels=[];let lastMonth='';
- const cells=dates.map(d=>{const key=localDateFrom(d),n=counts[key]||0,level=n===0?0:Math.min(4,Math.ceil(n/Math.max(1,max)*4));const month=d.toLocaleString('en',{month:'short'});if(month!==lastMonth&&d.getDay()===0){monthLabels.push({index:Math.floor((d-start)/86400000/7),month});lastMonth=month}return '<span class="heat-cell level-'+level+'" title="'+key+': '+n+' solved" aria-label="'+key+': '+n+' solved"></span>'}).join('');
+ const cells=dates.map(d=>{const key=localDateFrom(d),n=counts[key]||0,level=n===0?0:Math.min(4,Math.ceil(n/Math.max(1,max)*4));const month=d.toLocaleString('en',{month:'short'});if(month!==lastMonth&&d.getDay()===0){monthLabels.push({index:Math.floor((d-start)/86400000/7),month});lastMonth=month}return '<button type="button" class="heat-cell level-'+level+'" data-activity-date="'+key+'" title="'+key+': '+n+' solved" aria-label="'+key+': '+n+' solved"></button>'}).join('');
  $('activityHeatmap').innerHTML=cells;
  $('heatmapMonths').innerHTML=monthLabels.map(x=>'<span style="grid-column:'+(x.index+1)+'">'+x.month+'</span>').join('');
  const active=Object.keys(counts).filter(k=>counts[k]>0&&new Date(k+'T00:00:00')>=start).length;
@@ -43,6 +43,23 @@ function renderActivity(){
  $('weekSolved').textContent=weekTotal;$('bestDay').textContent=best?best[1]+' · '+new Date(best[0]+'T00:00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):'—';
  $('activityStreak').textContent=streak()+' days';$('revisionCount').textContent=Object.values(progress).filter(v=>v.revision).length;
 }
+
+function showActivityDay(date){
+ const rows=[...items,...extraItems].filter(p=>record(p).solved&&record(p).date===date);
+ const formatted=new Date(date+'T00:00:00').toLocaleDateString('en',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ $('activityDayTitle').textContent=formatted;
+ $('activityDaySummary').innerHTML='<strong>'+rows.length+'</strong><span> '+(rows.length===1?'question':'questions')+' solved</span>';
+ $('activityDayList').innerHTML=rows.length?rows.map(p=>{
+  const pid=esc(p.id),title=esc(p.title),platforms=[];
+  if(validUrl(p.leetcode))platforms.push('<a href="'+esc(p.leetcode)+'" target="_blank" rel="noopener">LeetCode ↗</a>');
+  if(validUrl(p.gfg))platforms.push('<a href="'+esc(p.gfg)+'" target="_blank" rel="noopener">GFG ↗</a>');
+  if(validUrl(p.tuf))platforms.push('<a href="'+esc(p.tuf)+'" target="_blank" rel="noopener">TUF ↗</a>');
+  if(validUrl(p.video))platforms.push('<a href="'+esc(p.video)+'" target="_blank" rel="noopener">Video ↗</a>');
+  return '<article class="activity-question"><div class="activity-question-main"><span class="activity-question-id">#'+pid+'</span><strong>'+title+'</strong><small>'+esc(p.module||'')+' · '+esc(p.difficulty||'Unrated')+'</small></div><div class="activity-question-links">'+(platforms.join(' ')||'<span class="muted">No question link available</span>')+'</div></article>';
+ }).join(''):'<p class="activity-empty">No solved questions were recorded for this date.</p>';
+ openDialog('activityDayDialog');
+}
+
 function render(){
  const allItems=[...items,...extraItems];const done=allItems.filter(isSolved).length,pct=allItems.length?Math.round(done/allItems.length*100):0;
  $('total').textContent=allItems.length;$('solved').textContent=done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('dailyCount').textContent=Math.min(5,Object.values(progress).filter(v=>v.solved&&v.date===localDate()).length)+' / 5';renderActivity();
@@ -214,6 +231,7 @@ async function authAction(kind){
 }
 ['search','topic','status','difficulty','hideSolved'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 $('randomPick').addEventListener('click',()=>{const candidates=[...items,...extraItems].filter(p=>!isSolved(p));if(!candidates.length){$('loadedCount').textContent='Everything is solved — great work!';return}const p=candidates[Math.floor(Math.random()*candidates.length)];$('search').value=p.title;$('topic').value='';$('status').value='all';$('difficulty').value='';$('hideSolved').checked=false;render();$('problemRows').querySelector('tr')?.scrollIntoView({behavior:'smooth',block:'center'});});
+$('activityHeatmap').addEventListener('click',event=>{const cell=event.target.closest('[data-activity-date]');if(cell)showActivityDay(cell.dataset.activityDate)});
 function downloadBackup(){const payload={version:2,exportedAt:new Date().toISOString(),progress,extraItems,profiles};const b=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='striver-arena-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('exportStatus').textContent='Backup downloaded.'}
 $('export').onclick=()=>{const solved=Object.values(progress).filter(v=>v.solved).length;$('exportSummary').textContent=solved+' solved marks · '+extraItems.length+' custom questions · sync profiles included';openDialog('exportDialog')};$('downloadExport').onclick=downloadBackup;
 
