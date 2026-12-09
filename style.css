@@ -402,3 +402,22 @@ td:nth-child(2){font-size:15px!important;font-weight:700}
  .activity-card h3,.activity-card-head h3{font-size:15px!important}
  td:nth-child(2){font-size:14px!important}
 }
+
+
+/* Clickable activity heatmap and per-day question details */
+.heatmap .heat-cell{appearance:none;border:0;padding:0;cursor:pointer;transition:transform .12s ease,outline-color .12s ease}
+.heatmap .heat-cell:hover,.heatmap .heat-cell:focus-visible{outline:2px solid #26364b;outline-offset:2px;transform:scale(1.12);position:relative;z-index:2}
+.activity-day-dialog{width:min(650px,calc(100vw - 28px));max-height:min(80vh,720px)}
+.activity-day-summary{display:flex;align-items:baseline;gap:8px;padding:11px 13px;margin-bottom:12px;border:1px solid #e5e9ef;border-radius:6px;background:#f8fafc;color:#667386;font-size:13px}
+.activity-day-summary strong{font-size:25px;color:#26364b}
+.activity-day-list{display:flex;flex-direction:column;gap:8px;max-height:48vh;overflow:auto}
+.activity-question{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px;border:1px solid #e5e9ef;border-radius:6px;background:#fff}
+.activity-question-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.activity-question-id{font-size:11px;font-weight:750;color:#c87529}
+.activity-question-main strong{font-size:14px;line-height:1.4;color:#26364b}
+.activity-question-main small{font-size:11px;color:#8993a2}
+.activity-question-links{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;flex:none}
+.activity-question-links a{font-size:11px;font-weight:700;color:#a65e1d;text-decoration:none;white-space:nowrap}
+.activity-question-links a:hover{text-decoration:underline}
+.activity-empty{padding:22px;text-align:center;color:#8792a1;font-size:13px}
+@media(max-width:520px){.activity-question{align-items:flex-start;flex-direction:column;gap:8px}.activity-question-links{justify-content:flex-start}.activity-day-dialog .dialog-body{padding:12px}}
