@@ -888,3 +888,82 @@ html[data-theme="dark"] body main .table-card .topic-label {
   opacity:1 !important;
   visibility:visible !important;
 }
+
+
+/* Dark theme readability pass: stronger surface separation and brighter text */
+html[data-theme="dark"] {
+  color-scheme:dark!important;
+  --canvas:#0b0f14!important;
+  --surface:#1b222c!important;
+  --surface-hover:#27313d!important;
+  --border:#46515e!important;
+  --text:#f5f8fc!important;
+  --muted:#c2ccd8!important;
+  --accent:#58a6ff!important;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] main {background:#0b0f14!important;color:#f5f8fc!important}
+html[data-theme="dark"] .topbar {background:#111820!important;border-color:#46515e!important}
+html[data-theme="dark"] .brand-name,
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4,
+html[data-theme="dark"] .workspace-heading h1,
+html[data-theme="dark"] .progress-line strong,
+html[data-theme="dark"] td:nth-child(2),
+html[data-theme="dark"] .contest-strip strong,
+html[data-theme="dark"] .insight-row strong,
+html[data-theme="dark"] .activity-question-main strong,
+html[data-theme="dark"] .activity-day-summary strong {color:#f5f8fc!important}
+html[data-theme="dark"] p,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .workspace-heading p,
+html[data-theme="dark"] .activity-heading p,
+html[data-theme="dark"] .activity-note,
+html[data-theme="dark"] .progress-line,
+html[data-theme="dark"] .progress-caption,
+html[data-theme="dark"] .result-count,
+html[data-theme="dark"] footer,
+html[data-theme="dark"] .heatmap-foot,
+html[data-theme="dark"] .heat-legend,
+html[data-theme="dark"] .heatmap-months,
+html[data-theme="dark"] .heatmap-days,
+html[data-theme="dark"] .daily-chart-legend,
+html[data-theme="dark"] .dialog-section p,
+html[data-theme="dark"] .help-text,
+html[data-theme="dark"] .field-label {color:#c2ccd8!important}
+html[data-theme="dark"] .table-card,
+html[data-theme="dark"] .activity-dashboard,
+html[data-theme="dark"] .activity-card,
+html[data-theme="dark"] .progress-summary,
+html[data-theme="dark"] .contest-strip,
+html[data-theme="dark"] .app-dialog {background:#1b222c!important;border-color:#46515e!important}
+html[data-theme="dark"] th {background:#202a36!important;color:#d5dee8!important;border-color:#46515e!important}
+html[data-theme="dark"] td {color:#d5dee8!important;border-color:#35404c!important}
+html[data-theme="dark"] td:nth-child(2) {color:#f5f8fc!important}
+html[data-theme="dark"] tbody tr:hover {background:#27313d!important}
+html[data-theme="dark"] .topic-label {
+ color:#d9ecff!important;-webkit-text-fill-color:#d9ecff!important;
+ background:#203b59!important;border:1px solid #527da8!important;
+}
+html[data-theme="dark"] .searchbox,
+html[data-theme="dark"] .toolbar select,
+html[data-theme="dark"] .app-dialog input,
+html[data-theme="dark"] .app-dialog select,
+html[data-theme="dark"] textarea {
+ background:#111820!important;color:#f5f8fc!important;border-color:#46515e!important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {color:#aebdce!important;opacity:1!important}
+html[data-theme="dark"] .button,
+html[data-theme="dark"] .top-actions .button,
+html[data-theme="dark"] .button-quiet {background:#27313d!important;color:#f5f8fc!important;border-color:#526071!important}
+html[data-theme="dark"] .button-primary {background:#1f6feb!important;color:#fff!important;border-color:#1f6feb!important}
+html[data-theme="dark"] .links a {background:#202a36!important;color:#9dccff!important;border-color:#526071!important}
+html[data-theme="dark"] .summary-divider {background:#526071!important}
+html[data-theme="dark"] .dialog-head,
+html[data-theme="dark"] .dialog-body,
+html[data-theme="dark"] .dialog-section,
+html[data-theme="dark"] .admin-panel,
+html[data-theme="dark"] .user-detail {border-color:#46515e!important}
+html[data-theme="dark"] .manual-entry summary,
+html[data-theme="dark"] .admin-panel summary {color:#d5dee8!important}
