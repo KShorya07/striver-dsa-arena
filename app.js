@@ -18,9 +18,34 @@ function dayNum(){const a=new Date(START+'T00:00:00'),b=new Date();b.setHours(0,
 function todayItems(){return items.slice(dayNum()*5,dayNum()*5+5)}
 function streak(){const days={};Object.values(progress).forEach(v=>{if(v.solved&&v.date)days[v.date]=true});let cur=new Date();cur.setHours(0,0,0,0);let n=0;while(days[localDateFrom(cur)]){n++;cur.setDate(cur.getDate()-1)}return n}
 function localDateFrom(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+
+function activityCounts(){
+ const counts={};
+ Object.values(progress).forEach(v=>{if(v?.solved&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v.date||''))counts[v.date]=(counts[v.date]||0)+1});
+ return counts;
+}
+function renderActivity(){
+ const counts=activityCounts(),today=new Date();today.setHours(0,0,0,0);
+ const start=new Date(today);start.setDate(start.getDate()-363);start.setDate(start.getDate()-start.getDay());
+ const end=new Date(today);const dates=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))dates.push(new Date(d));
+ const max=Math.max(1,...Object.values(counts)),monthLabels=[];let lastMonth='';
+ const cells=dates.map(d=>{const key=localDateFrom(d),n=counts[key]||0,level=n===0?0:Math.min(4,Math.ceil(n/Math.max(1,max)*4));const month=d.toLocaleString('en',{month:'short'});if(month!==lastMonth&&d.getDay()===0){monthLabels.push({index:Math.floor((d-start)/86400000/7),month});lastMonth=month}return '<span class="heat-cell level-'+level+'" title="'+key+': '+n+' solved" aria-label="'+key+': '+n+' solved"></span>'}).join('');
+ $('activityHeatmap').innerHTML=cells;
+ $('heatmapMonths').innerHTML=monthLabels.map(x=>'<span style="grid-column:'+(x.index+1)+'">'+x.month+'</span>').join('');
+ const active=Object.keys(counts).filter(k=>counts[k]>0&&new Date(k+'T00:00:00')>=start).length;
+ $('activeDays').textContent=active+' active days';$('heatmapRange').textContent=start.toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})+' – '+localDate();
+ $('activityTotal').textContent=Object.values(counts).reduce((a,b)=>a+b,0);
+ const last14=[];for(let i=13;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);const key=localDateFrom(d);last14.push({key,n:counts[key]||0,label:d.toLocaleDateString('en',{weekday:'short'})})}
+ $('last14Total').textContent=last14.reduce((a,x)=>a+x.n,0);
+ $('dailyChart').innerHTML=last14.map(x=>'<div class="daily-bar-wrap" title="'+x.key+': '+x.n+' solved"><span class="daily-bar-value">'+(x.n||'')+'</span><i class="daily-bar" style="height:'+Math.max(3,x.n/Math.max(1,...last14.map(y=>y.n))*72)+'px"></i><small>'+x.label.slice(0,1)+'</small></div>').join('');
+ const week=new Date(today);week.setDate(week.getDate()-6);const weekTotal=Object.entries(counts).filter(([k])=>new Date(k+'T00:00:00')>=week&&new Date(k+'T00:00:00')<=today).reduce((a,[,v])=>a+v,0);
+ const best=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+ $('weekSolved').textContent=weekTotal;$('bestDay').textContent=best?best[1]+' · '+new Date(best[0]+'T00:00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):'—';
+ $('activityStreak').textContent=streak()+' days';$('revisionCount').textContent=Object.values(progress).filter(v=>v.revision).length;
+}
 function render(){
  const allItems=[...items,...extraItems];const done=allItems.filter(isSolved).length,pct=allItems.length?Math.round(done/allItems.length*100):0;
- $('total').textContent=allItems.length;$('solved').textContent=done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('dailyCount').textContent=Math.min(5,Object.values(progress).filter(v=>v.solved&&v.date===localDate()).length)+' / 5';
+ $('total').textContent=allItems.length;$('solved').textContent=done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('dailyCount').textContent=Math.min(5,Object.values(progress).filter(v=>v.solved&&v.date===localDate()).length)+' / 5';renderActivity();
  const topics=[...new Set([...items,...extraItems].map(p=>p.module))],old=$('topic').value;$('topic').innerHTML='<option value="">All topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');$('topic').value=old;
  const q=$('search').value.toLowerCase(),topic=$('topic').value,status=$('status').value,difficulty=$('difficulty').value,hideSolved=$('hideSolved').checked;
  const rows=[...items,...extraItems].map((p,i)=>({...p,order:i+1})).filter(p=>(!q||(p.title+' '+p.module).toLowerCase().includes(q))&&(!topic||p.module===topic)&&(!difficulty||String(p.difficulty||'').toLowerCase()===difficulty)&&(!hideSolved||!isSolved(p))&&(status==='all'||status==='solved'&&isSolved(p)||status==='todo'&&!isSolved(p)||status==='starred'&&record(p).starred||status==='revision'&&record(p).revision));
