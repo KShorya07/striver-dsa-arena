@@ -1,57 +1,73 @@
-const DATA_URL='https://raw.githubusercontent.com/geckguy/striver-a2z-sheet/main/site/data.json';
-const STORE='striver-arena-progress-v1', START='2026-12-10';
-let items=[], progress=JSON.parse(localStorage.getItem(STORE)||'{}'), showBeginner=false;
+const DATA_URL='data/striver-a2z-474.json';
+const STORE='striver-arena-progress-v2', START='2026-12-10';
+const LC_USER='GkTvRQNsvW', GFG_USER='khandelwalyrdy';
+let items=[], progress=JSON.parse(localStorage.getItem(STORE)||'{}'), supabaseClient=null, session=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function val(o,keys){for(const k of keys)if(o&&o[k]!=null)return o[k];return ''}
-function flatten(data){
- let out=[];
- function walk(x,mod=''){
-  if(Array.isArray(x)){x.forEach(v=>walk(v,mod));return}
-  if(!x||typeof x!=='object')return;
-  const title=val(x,['title','name','problem','problemName','question']);
-  const url=val(x,['url','link','solveUrl','problemUrl','practiceUrl']);
-  const looksProblem=!!title && (url || val(x,['leetcode','leetcodeUrl','gfg','gfgUrl','tuf','takeuforward']));
-  if(looksProblem){out.push({id:String(val(x,['id','problemId','slug'])||out.length+1),title:String(title),module:String(val(x,['module','stepTitle','topic','category'])||mod||'A2Z'),difficulty:String(val(x,['difficulty','level','tier'])||''),lc:String(val(x,['leetcodeUrl','leetcode','lc'])||''),gfg:String(val(x,['gfgUrl','gfg','geeksforgeeks'])||''),tuf:String(val(x,['takeuforwardUrl','tuf','url','link','solveUrl','problemUrl'])||''),video:String(val(x,['videoUrl','youtubeUrl','video'])||'')});return}
-  const nextMod=String(val(x,['moduleTitle','stepTitle','title','name'])||mod);
-  for(const [k,v] of Object.entries(x)) if(typeof v==='object'&&v)walk(v,nextMod);
- }
- walk(data);
- const seen=new Set();return out.filter(p=>{let k=p.id+'|'+p.title;if(seen.has(k))return false;seen.add(k);return true});
-}
-function save(){localStorage.setItem(STORE,JSON.stringify(progress));$('persistLabel').textContent='Saved on this browser · '+new Date().toLocaleTimeString()}
-function record(p){return progress[p.id]||{}}
-function isSolved(p){return !!record(p).solved}
-function activeItems(){return showBeginner?items:items.filter(p=>!/beginner|learn the basics/i.test(p.module))}
-function dayNum(){let a=new Date(START+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);return Math.max(0,Math.floor((b-a)/86400000))}
-function todayItems(){let a=activeItems(),d=dayNum();return a.slice(d*5,d*5+5)}
-function streak(){
- let days={};items.forEach(p=>{if(isSolved(p)){let dt=record(p).date||'';if(dt)days[dt]=true}});
- let cur=new Date();cur.setHours(0,0,0,0);let n=0;
- while(days[cur.toISOString().slice(0,10)]){n++;cur.setDate(cur.getDate()-1)}
- return n;
-}
-function href(url){return /^https?:\/\//i.test(url||'')?url:''}
-function links(p){let arr=[['LC',p.lc],['GFG',p.gfg],['TUF',p.tuf],['Video',p.video]].filter(x=>href(x[1]));return arr.map(x=>`<a target="_blank" rel="noopener" href="${esc(x[1])}">${x[0]}</a>`).join(' ')}
-function toggle(id,key,val){progress[id]={...progress[id],[key]:val};if(key==='solved'&&val)progress[id].date=new Date().toISOString().slice(0,10);save();render()}
+const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const record=p=>progress[p.id]||{};
+const isSolved=p=>!!record(p).solved;
+const validUrl=u=>/^https?:\/\//i.test(u||'');
+function save(){localStorage.setItem(STORE,JSON.stringify(progress));$('persistLabel').textContent=session?'Cloud account connected · saved locally and synced':'Saved on this browser · '+new Date().toLocaleTimeString();if(session)cloudSave();}
+let saveTimer=null;
+function cloudSave(){clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{if(!session||!supabaseClient)return;const {error}=await supabaseClient.from('user_progress').upsert({user_id:session.user.id,progress:progress,updated_at:new Date().toISOString()});if(error)$('persistLabel').textContent='Local save OK · cloud save error: '+error.message;else $('persistLabel').textContent='Saved to your cloud account · '+new Date().toLocaleTimeString()},500)}
+function links(p){const a=[];if(validUrl(p.leetcode))a.push(['LC',p.leetcode]);if(validUrl(p.gfg))a.push(['GFG',p.gfg]);if(validUrl(p.tuf))a.push(['TUF',p.tuf]);if(validUrl(p.video))a.push(['Video',p.video]);return a.map(x=>'<a target="_blank" rel="noopener" href="'+esc(x[1])+'">'+x[0]+'</a>').join(' ')||'<span class="muted">—</span>'}
+function toggle(id,key,value){progress[id]={...progress[id],[key]:value};if(key==='solved'&&value)progress[id].date=localDate();save();render()}
+function dayNum(){const a=new Date(START+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);return Math.max(0,Math.floor((b-a)/86400000))}
+function todayItems(){return items.slice(dayNum()*5,dayNum()*5+5)}
+function streak(){const days={};Object.values(progress).forEach(v=>{if(v.solved&&v.date)days[v.date]=true});let cur=new Date();cur.setHours(0,0,0,0);let n=0;while(days[localDateFrom(cur)]){n++;cur.setDate(cur.getDate()-1)}return n}
+function localDateFrom(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function render(){
- let a=activeItems(),done=a.filter(isSolved).length,pct=a.length?Math.round(done/a.length*100):0;
- $('total').textContent=a.length;$('solved').textContent=done;$('remaining').textContent=a.length-done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';
- let topics=[...new Set(a.map(p=>p.module))],old=$('topic').value;$('topic').innerHTML='<option value="">All topics</option>'+topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');$('topic').value=old;
- let todays=todayItems(),td=todays.filter(isSolved).length;
- $('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});$('todayCount').textContent=td+' / '+todays.length+' completed';
- $('todayList').innerHTML=todays.map((p,i)=>`<label class="today-row"><input type="checkbox" ${isSolved(p)?'checked':''} onchange="toggle('${esc(p.id)}','solved',this.checked)"><span><b>${esc(p.title)}</b><small>${esc(p.module)}</small></span>${links(p)}</label>`).join('')||'<p>Roadmap complete 🎉</p>';
- let q=$('search').value.toLowerCase(),topic=$('topic').value,status=$('status').value;
- let rows=a.map((p,i)=>({...p,order:i+1})).filter(p=>(!q||(p.title+' '+p.module).toLowerCase().includes(q))&&(!topic||p.module===topic)&&(status==='all'||status==='solved'&&isSolved(p)||status==='todo'&&!isSolved(p)||status==='starred'&&record(p).starred||status==='revision'&&record(p).revision));
- $('loadedCount').textContent=rows.length+' shown / '+a.length+' loaded';
- $('problemRows').innerHTML=rows.map(p=>`<tr class="${isSolved(p)?'is-solved':''}"><td>${p.order}</td><td><b>${esc(p.title)}</b></td><td>${esc(p.module)}</td><td>${esc(p.difficulty||'—')}</td><td class="links">${links(p)}</td><td><input aria-label="Mark solved" type="checkbox" ${isSolved(p)?'checked':''} onchange="toggle('${esc(p.id)}','solved',this.checked)"></td><td><button class="star ${record(p).starred?'on':''}" onclick="toggle('${esc(p.id)}','starred',${!record(p).starred})">★</button></td></tr>`).join('')||'<tr><td colspan="7">No matching problems.</td></tr>';
+ const done=items.filter(isSolved).length,pct=items.length?Math.round(done/items.length*100):0;
+ $('total').textContent=items.length;$('solved').textContent=done;$('remaining').textContent=items.length-done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';
+ const topics=[...new Set(items.map(p=>p.module))],old=$('topic').value;$('topic').innerHTML='<option value="">All topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');$('topic').value=old;
+ const today=todayItems(),todayDone=today.filter(isSolved).length;$('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});$('todayCount').textContent=todayDone+' / '+today.length+' completed';
+ $('todayList').innerHTML=today.map(p=>'<label class="today-row"><input type="checkbox" '+(isSolved(p)?'checked':'')+' onchange="toggle(\''+esc(p.id)+'\',\'solved\',this.checked)"><span><b>'+esc(p.title)+'</b><small>'+esc(p.module)+'</small></span>'+links(p)+'</label>').join('')||'<p>Roadmap complete 🎉</p>';
+ const q=$('search').value.toLowerCase(),topic=$('topic').value,status=$('status').value;
+ const rows=items.map((p,i)=>({...p,order:i+1})).filter(p=>(!q||(p.title+' '+p.module).toLowerCase().includes(q))&&(!topic||p.module===topic)&&(status==='all'||status==='solved'&&isSolved(p)||status==='todo'&&!isSolved(p)||status==='starred'&&record(p).starred||status==='revision'&&record(p).revision));
+ $('loadedCount').textContent=rows.length+' shown / '+items.length+' loaded';
+ $('problemRows').innerHTML=rows.map(p=>'<tr class="'+(isSolved(p)?'is-solved':'')+'"><td>'+p.order+'</td><td><b>'+esc(p.title)+'</b></td><td>'+esc(p.module)+'</td><td>'+esc(p.difficulty||'—')+'</td><td class="links">'+links(p)+'</td><td><input aria-label="Mark solved" type="checkbox" '+(isSolved(p)?'checked':'')+' onchange="toggle(\''+esc(p.id)+'\',\'solved\',this.checked)"></td><td><button class="star '+(record(p).starred?'on':'')+'" onclick="toggle(\''+esc(p.id)+'\',\'starred\','+(!record(p).starred)+')">★</button></td></tr>').join('')||'<tr><td colspan="7">No matching problems.</td></tr>';
 }
-async function load(){
- try{let r=await fetch(DATA_URL);if(!r.ok)throw Error('Could not fetch public dataset');let d=await r.json();items=flatten(d);if(!items.length)throw Error('Unexpected dataset structure');$('loadedCount').textContent=items.length+' loaded';render()}
- catch(e){$('problemRows').innerHTML=`<tr><td colspan="7">Could not load the public question bank. Check your internet connection. ${esc(e.message)}</td></tr>`;$('loadedCount').textContent='Dataset unavailable'}
+async function load(){try{const r=await fetch(DATA_URL);if(!r.ok)throw Error('Question dataset could not be loaded');const d=await r.json();items=d.items||[];if(!items.length)throw Error('Dataset is empty');render()}catch(e){$('problemRows').innerHTML='<tr><td colspan="7">'+esc(e.message)+'</td></tr>';$('loadedCount').textContent='Dataset unavailable'}}
+function lcSlug(url){try{return new URL(url).pathname.split('/').filter(Boolean)[1]||''}catch{return ''}}
+async function syncLeetCode(){
+ $('syncStatus').textContent='Checking recent accepted LeetCode submissions…';
+ try{
+  const query='{ recentAcSubmissionList(username: "'+LC_USER+'", limit: 20) { title titleSlug timestamp } }';
+  const url='https://proxy.cors.dev/https://leetcode.com/graphql/?query='+encodeURIComponent(query);
+  const r=await fetch(url);if(!r.ok)throw Error('LeetCode request failed ('+r.status+')');const j=await r.json();const list=j?.data?.recentAcSubmissionList||[];
+  if(!list.length)throw Error('No public recent accepted submissions were returned.');
+  const slugs=new Set(list.map(x=>x.titleSlug).filter(Boolean));let matched=0;
+  for(const p of items){const slug=lcSlug(p.leetcode);if(slug&&slugs.has(slug)&&!isSolved(p)){progress[p.id]={...progress[p.id],solved:true,date:localDate()};matched++}}
+  save();render();$('syncStatus').textContent='LeetCode checked '+list.length+' recent accepted submissions; matched '+matched+' new roadmap questions. This is not full lifetime history (public endpoint limit: 20).';
+ }catch(e){$('syncStatus').textContent='LeetCode sync unavailable: '+e.message+'. You can still mark questions manually.'}
 }
+function collectProblemNames(node,out=[]){if(!node)return out;if(Array.isArray(node)){for(const x of node)collectProblemNames(x,out);return out}if(typeof node==='object'){const title=node.question||node.problemName||node.problem_name||node.title||node.name;if(typeof title==='string'&&title.length>2)out.push(title);for(const [k,v] of Object.entries(node))if(typeof v==='object')collectProblemNames(v,out)}return out}
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+async function syncGfg(){
+ $('syncStatus').textContent='Checking public GeeksforGeeks solved-problem data…';
+ try{
+  const r=await fetch('https://gfg-stats.tashif.codes/'+encodeURIComponent(GFG_USER)+'/solved-problems');if(!r.ok)throw Error('GFG stats service returned '+r.status);
+  const j=await r.json();const names=[...new Set(collectProblemNames(j.data||j).map(norm))];if(!names.length)throw Error('The public service returned profile stats but no individual solved-problem names.');
+  let matched=0;for(const p of items){const n=norm(p.title);if(n&&names.includes(n)&&!isSolved(p)){progress[p.id]={...progress[p.id],solved:true,date:localDate()};matched++}}
+  save();render();$('syncStatus').textContent='GFG service returned '+names.length+' problem-name entries; matched '+matched+' new roadmap questions. Please verify the matched list because title matching can be imperfect.';
+ }catch(e){$('syncStatus').textContent='GFG automatic sync unavailable: '+e.message+'. GFG may block or change its unofficial endpoint; manual tracking remains available.'}
+}
+async function initAuth(){
+ const c=window.APP_CONFIG||{};
+ if(!c.SUPABASE_URL||!c.SUPABASE_ANON_KEY||!window.supabase){$('authStatus').textContent='Not configured. Create a Supabase project, add URL/key to config.js and run supabase/schema.sql.';return}
+ try{
+  supabaseClient=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
+  const {data}=await supabaseClient.auth.getSession();session=data.session;updateAuthUI();
+  if(session)await cloudLoad();
+  supabaseClient.auth.onAuthStateChange(async(_event,s)=>{session=s;updateAuthUI();if(session)await cloudLoad()});
+ }catch(e){$('authStatus').textContent='Supabase setup error: '+e.message}
+}
+function updateAuthUI(){$('signOut').hidden=!session;$('signIn').hidden=!!session;$('signUp').hidden=!!session;$('authStatus').textContent=session?'Signed in as '+session.user.email+' · cloud progress enabled':'Not signed in.'}
+async function cloudLoad(){if(!session)return;const {data,error}=await supabaseClient.from('user_progress').select('progress').eq('user_id',session.user.id).maybeSingle();if(error){$('authStatus').textContent='Cloud read failed: '+error.message;return}if(data?.progress){progress={...progress,...data.progress};localStorage.setItem(STORE,JSON.stringify(progress));render()}$('authStatus').textContent='Signed in as '+session.user.email+' · progress loaded from cloud.'}
+async function authAction(kind){if(!supabaseClient){$('authStatus').textContent='Cloud login needs Supabase URL and anon key in config.js first.';return}const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password){$('authStatus').textContent='Enter your email and password.';return}const res=kind==='signup'?await supabaseClient.auth.signUp({email,password}):await supabaseClient.auth.signInWithPassword({email,password});if(res.error){$('authStatus').textContent=res.error.message;return}session=res.data.session;updateAuthUI();if(session)await cloudLoad();else $('authStatus').textContent='Check your email to confirm your account, then sign in.'}
 ['search','topic','status'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
-$('showBeginner').onchange=e=>{showBeginner=e.target.checked;render()};
-$('export').onclick=()=>{let b=new Blob([JSON.stringify({version:1,progress},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='striver-arena-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('importFile').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());progress=d.progress||d;save();render()}catch(err){alert('This backup file could not be read.')}};
-window.toggle=toggle;load();
+$('export').onclick=()=>{const b=new Blob([JSON.stringify({version:2,progress},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='striver-arena-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());progress=d.progress||d;save();render()}catch{$('persistLabel').textContent='Backup file could not be read.'}};
+$('syncLeetCode').onclick=syncLeetCode;$('syncGfg').onclick=syncGfg;$('signUp').onclick=()=>authAction('signup');$('signIn').onclick=()=>authAction('signin');$('signOut').onclick=async()=>{await supabaseClient.auth.signOut();session=null;updateAuthUI()};
+window.toggle=toggle;load();initAuth();
