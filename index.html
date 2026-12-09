@@ -13,7 +13,7 @@
     <span class="summary-divider"></span>
     <span><strong id="streak">0 days</strong><small> streak</small></span>
     <span class="summary-divider"></span>
-    <span><strong>5</strong><small> daily aim</small></span>
+    <span><strong id="dailyCount">0 / 5</strong><small> daily aim</small></span>
   </div>
   <div class="top-actions">
     <button class="button button-quiet" id="syncOpen" type="button">Sync</button>
@@ -32,13 +32,13 @@
     <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search problems…" autocomplete="off"></label>
     <select id="topic" aria-label="Filter by topic"><option value="">All topics</option></select>
     <select id="status" aria-label="Filter by status"><option value="all">All status</option><option value="todo">Unsolved</option><option value="solved">Solved</option><option value="starred">Starred</option><option value="revision">Needs revision</option></select>
-    <span class="result-count" id="loadedCount">Loading…</span>
+    <span class="result-count" id="loadedCount"> </span>
   </section>
 
   <section class="table-card">
     <div class="table-wrap"><table>
       <thead><tr><th class="col-number">#</th><th>Problem</th><th>Topic</th><th>Difficulty</th><th>Links</th><th class="col-done">Done</th><th class="col-star">★</th></tr></thead>
-      <tbody id="problemRows"><tr><td colspan="7" class="empty-state">Loading problem set…</td></tr></tbody>
+      <tbody id="problemRows" aria-live="polite" aria-busy="true"><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody>
     </table></div>
   </section>
   <footer>Unofficial personal tracker · Historical dataset: 420 roadmap entries · Not affiliated with TakeUForward or TLE Eliminators.</footer>
@@ -59,8 +59,13 @@
   <div class="dialog-head"><div><div class="eyebrow">ACCOUNT</div><h2>Cloud progress</h2></div><button class="icon-button" data-close="accountDialog" aria-label="Close">×</button></div>
   <div class="dialog-body">
     <section class="dialog-section"><p>Sign in to keep your progress across devices.</p><label class="field-label" for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"><label class="field-label" for="authPassword">Password</label><input id="authPassword" type="password" placeholder="At least 8 characters" autocomplete="current-password"><div class="button-row"><button id="signUp" class="button button-primary" type="button">Create account</button><button id="signIn" class="button button-quiet" type="button">Sign in</button><button id="signOut" class="button button-quiet" type="button" hidden>Sign out</button></div><p class="inline-status" id="authStatus" role="status" aria-live="polite">Checking account…</p></section>
-    <details class="admin-panel"><summary>Admin · User directory</summary><p class="help-text">Review registered accounts and inspect each user’s roadmap progress. Admin access required.</p><button id="adminLoad" class="button button-quiet" type="button">Refresh user list</button><p class="inline-status" id="adminStatus" role="status"></p><div class="table-wrap admin-table"><table><thead><tr><th>User</th><th>Registered</th><th>Last sign-in</th><th>Solved</th><th>Updated</th><th></th></tr></thead><tbody id="adminRows"></tbody></table></div><section id="userDetail" class="user-detail" hidden><div class="user-detail-head"><div><h3 id="userDetailEmail">User details</h3><p id="userDetailMeta"></p></div><button id="closeUserDetail" class="button button-quiet" type="button">Close</button></div><div class="user-metrics" id="userMetrics"></div><h4>Roadmap progress</h4><div class="user-problem-list" id="userProblemList"></div></section></details>
+    <details class="admin-panel" id="adminPanel" hidden><summary>Admin · User directory</summary><p class="help-text">Review registered accounts and inspect each user’s roadmap progress. Admin access required.</p><button id="adminLoad" class="button button-quiet" type="button">Refresh user list</button><p class="inline-status" id="adminStatus" role="status"></p><div class="table-wrap admin-table"><table><thead><tr><th>User</th><th>Registered</th><th>Last sign-in</th><th>Solved</th><th>Updated</th><th></th></tr></thead><tbody id="adminRows"></tbody></table></div><section id="userDetail" class="user-detail" hidden><div class="user-detail-head"><div><h3 id="userDetailEmail">User details</h3><p id="userDetailMeta"></p></div><button id="closeUserDetail" class="button button-quiet" type="button">Close</button></div><div class="user-metrics" id="userMetrics"></div><h4>Roadmap progress</h4><div class="user-problem-list" id="userProblemList"></div></section></details>
   </div>
+</dialog>
+
+<dialog id="exportDialog" class="app-dialog export-dialog">
+  <div class="dialog-head"><div><div class="eyebrow">BACKUP</div><h2>Export progress</h2></div><button class="icon-button" data-close="exportDialog" aria-label="Close">×</button></div>
+  <div class="dialog-body"><p class="dialog-intro">Download a backup of your saved problem progress and custom GFG entries.</p><div class="export-summary" id="exportSummary">Your progress backup is ready.</div><button id="downloadExport" class="button button-primary" type="button">Download JSON backup</button><p class="inline-status" id="exportStatus" role="status" aria-live="polite"></p></div>
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
