@@ -31,34 +31,72 @@ function render(){
 }
 async function load(){try{const r=await fetch(DATA_URL);if(!r.ok)throw Error('Question dataset could not be loaded');const d=await r.json();items=d.items||[];if(!items.length)throw Error('Dataset is empty');render()}catch(e){$('problemRows').innerHTML='<tr><td colspan="7">'+esc(e.message)+'</td></tr>';$('loadedCount').textContent='Dataset unavailable'}}
 function lcSlug(url){try{return new URL(url).pathname.split('/').filter(Boolean)[1]||''}catch{return ''}}
+function extractAcceptedRows(payload){
+ const out=[];
+ const visit=value=>{
+  if(!value)return;
+  if(Array.isArray(value)){value.forEach(visit);return}
+  if(typeof value!=='object')return;
+  const title=value.title||value.titleSlug||value.title_slug||value.questionTitle||value.question?.title||value.problem?.title;
+  const slug=value.titleSlug||value.title_slug||value.question?.titleSlug||value.problem?.titleSlug;
+  if(typeof title==='string'||typeof slug==='string')out.push({title:String(title||slug),slug:String(slug||''),status:String(value.statusDisplay||value.status||'Accepted')});
+  for(const [key,child] of Object.entries(value))if(child&&typeof child==='object')visit(child);
+ };
+ visit(payload);
+ const seen=new Set();
+ return out.filter(x=>{const key=x.slug||norm(x.title);if(!key||seen.has(key))return false;seen.add(key);return /accepted|^10$|^ac$/i.test(x.status)||!x.status});
+}
+async function fetchCommunityAccepted(username){
+ const endpoint='https://alfa-leetcode-api.onrender.com/'+encodeURIComponent(username)+'/acSubmission?limit=500';
+ const r=await fetch(endpoint,{headers:{Accept:'application/json'}});
+ if(!r.ok)throw Error('Community history service returned '+r.status);
+ const payload=await r.json();
+ const rows=extractAcceptedRows(payload);
+ if(!rows.length)throw Error('Community history service returned no accepted problem titles');
+ return rows;
+}
+async function fetchPublicRecent(username){
+ const year=new Date().getFullYear();
+ const query='query userArenaStats($username: String!, $year: Int!) { matchedUser(username: $username) { username submitStats { acSubmissionNum { difficulty count submissions } } userCalendar(year: $year) { activeYears streak totalActiveDays submissionCalendar } } recentAcSubmissionList(username: $username, limit: 20) { title titleSlug timestamp } }';
+ const params=new URLSearchParams({query,variables:JSON.stringify({username,year})});
+ const r=await fetch('https://proxy.cors.dev/https://leetcode.com/graphql?'+params.toString());
+ if(!r.ok)throw Error('LeetCode public profile request failed ('+r.status+')');
+ const j=await r.json(),user=j?.data?.matchedUser;
+ if(!user)throw Error(j?.errors?.[0]?.message||'No public LeetCode profile found.');
+ return {user,list:j?.data?.recentAcSubmissionList||[],year};
+}
 async function syncLeetCode(){
  const username=$('lcUsername').value.trim().replace(/^@/,'');
  if(!username){$('syncStatus').textContent='Enter your LeetCode username first.';return}
  profiles.leetcode=username;localStorage.setItem(PROFILE_STORE,JSON.stringify(profiles));
- $('syncStatus').textContent='Fetching public LeetCode profile, recent solves and activity…';
+ $('syncStatus').textContent='Trying to fetch up to 500 accepted problem titles…';
  try{
-  const year=new Date().getFullYear();
-  const query='query userArenaStats($username: String!, $year: Int!) { matchedUser(username: $username) { username submitStats { acSubmissionNum { difficulty count submissions } } userCalendar(year: $year) { activeYears streak totalActiveDays submissionCalendar } } recentAcSubmissionList(username: $username, limit: 20) { title titleSlug timestamp } }';
-  const params=new URLSearchParams({query,variables:JSON.stringify({username,year})});
-  const url='https://proxy.cors.dev/https://leetcode.com/graphql?'+params.toString();
-  const r=await fetch(url);if(!r.ok)throw Error('LeetCode request failed ('+r.status+')');
-  const j=await r.json();
-  const user=j?.data?.matchedUser,list=j?.data?.recentAcSubmissionList||[];
-  if(!user)throw Error(j?.errors?.[0]?.message||'No public LeetCode profile found. Check the username and profile visibility.');
-  const counts=user.submitStats?.acSubmissionNum||[];
-  const total=counts.find(x=>x.difficulty==='All')?.count;
-  const easy=counts.find(x=>x.difficulty==='Easy')?.count;
-  const medium=counts.find(x=>x.difficulty==='Medium')?.count;
-  const hard=counts.find(x=>x.difficulty==='Hard')?.count;
-  const cal=user.userCalendar||{};
-  let activeDays=Number(cal.totalActiveDays)||0,streakDays=Number(cal.streak)||0;
-  try{const calendar=JSON.parse(cal.submissionCalendar||'{}');if(!activeDays)activeDays=Object.keys(calendar).length}catch{}
-  const slugs=new Set(list.map(x=>x.titleSlug).filter(Boolean));let matched=0;
-  for(const p of items){const slug=lcSlug(p.leetcode);if(slug&&slugs.has(slug)&&!isSolved(p)){progress[p.id]={...progress[p.id],solved:true,date:localDate()};matched++}}
+  let history=[],historySource='';let historyWarning='';
+  try{history=await fetchCommunityAccepted(username);historySource='community paginated history'}
+  catch(e){historyWarning=e.message}
+  let publicData=null;
+  if(!history.length)publicData=await fetchPublicRecent(username);
+  const recent=publicData?.list||[];
+  const acceptedSlugs=new Set([...history.map(x=>x.slug),...recent.map(x=>x.titleSlug)].filter(Boolean));
+  const acceptedTitles=new Set([...history.map(x=>norm(x.title)),...recent.map(x=>norm(x.title))].filter(Boolean));
+  let matched=0;
+  for(const p of items){
+   const slug=lcSlug(p.leetcode),title=norm(p.title);
+   if((slug&&acceptedSlugs.has(slug))||acceptedTitles.has(title)){
+    if(!isSolved(p)){progress[p.id]={...progress[p.id],solved:true,date:localDate(),source:'leetcode-sync'};matched++}
+   }
+  }
   save();render();
-  const fmt=v=>v===undefined?'—':v;
-  $('syncStatus').textContent='Profile: '+user.username+' · Total solved: '+fmt(total)+' (Easy '+fmt(easy)+', Medium '+fmt(medium)+', Hard '+fmt(hard)+') · Active days in '+year+': '+activeDays+' · Current streak: '+streakDays+' days. Recent accepted problems returned: '+list.length+' (LeetCode public list is capped at 20); '+matched+' new Striver roadmap matches marked solved. Total solved/activity are profile statistics; they do not reveal every solved problem title.';
- }catch(e){$('syncStatus').textContent='LeetCode sync unavailable: '+e.message}
+  if(history.length){
+   $('syncStatus').textContent='LeetCode '+username+': community history returned '+history.length+' accepted titles (requested up to 500). '+matched+' new Striver roadmap questions marked solved. Your previous solved marks were preserved. '+(history.length<500?'The service returned fewer than 500; this may be your available history or an API limitation.':'');
+  }else{
+   const user=publicData.user,counts=user.submitStats?.acSubmissionNum||[];
+   const total=counts.find(x=>x.difficulty==='All')?.count,easy=counts.find(x=>x.difficulty==='Easy')?.count,medium=counts.find(x=>x.difficulty==='Medium')?.count,hard=counts.find(x=>x.difficulty==='Hard')?.count;
+   const cal=user.userCalendar||{};let activeDays=Number(cal.totalActiveDays)||0,streakDays=Number(cal.streak)||0;
+   try{const calendar=JSON.parse(cal.submissionCalendar||'{}');if(!activeDays)activeDays=Object.keys(calendar).length}catch{}
+   $('syncStatus').textContent='LeetCode '+user.username+': lifetime solved '+(total??'—')+' (Easy '+(easy??'—')+', Medium '+(medium??'—')+', Hard '+(hard??'—')+'), '+activeDays+' active days in '+publicData.year+', streak '+streakDays+' days. Public endpoint returned '+recent.length+' recent accepted titles; '+matched+' new Striver matches marked solved. Larger history sync unavailable: '+historyWarning+'. Existing solved marks are preserved.';
+  }
+ }catch(e){$('syncStatus').textContent='LeetCode sync unavailable: '+e.message+'. Your saved solved progress has not been changed.'}
 }
 function collectGfgRecords(node,out=[]){if(!node)return out;if(Array.isArray(node)){for(const x of node)collectGfgRecords(x,out);return out}if(typeof node==='object'){const title=node.question||node.problemName||node.problem_name||node.title||node.name;if(typeof title==='string'&&title.length>2)out.push({title,url:node.url||node.link||node.problemUrl||'',difficulty:node.difficulty||''});for(const v of Object.values(node))if(v&&typeof v==='object')collectGfgRecords(v,out)}return out}
 function collectProblemNames(node,out=[]){if(!node)return out;if(Array.isArray(node)){for(const x of node)collectProblemNames(x,out);return out}if(typeof node==='object'){const title=node.question||node.problemName||node.problem_name||node.title||node.name;if(typeof title==='string'&&title.length>2)out.push(title);for(const [k,v] of Object.entries(node))if(typeof v==='object')collectProblemNames(v,out)}return out}
