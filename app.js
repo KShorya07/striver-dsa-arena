@@ -35,17 +35,29 @@ async function syncLeetCode(){
  const username=$('lcUsername').value.trim().replace(/^@/,'');
  if(!username){$('syncStatus').textContent='Enter your LeetCode username first.';return}
  profiles.leetcode=username;localStorage.setItem(PROFILE_STORE,JSON.stringify(profiles));
- $('syncStatus').textContent='Requesting the largest public LeetCode submission list available…';
+ $('syncStatus').textContent='Fetching public LeetCode profile, recent solves and activity…';
  try{
-  const query='{ recentAcSubmissionList(username: "'+username.replace(/["\\]/g,'')+'", limit: 1000) { title titleSlug timestamp } }';
-  const url='https://proxy.cors.dev/https://leetcode.com/graphql/?query='+encodeURIComponent(query);
+  const year=new Date().getFullYear();
+  const query='query userArenaStats($username: String!, $year: Int!) { matchedUser(username: $username) { username submitStats { acSubmissionNum { difficulty count submissions } } userCalendar(year: $year) { activeYears streak totalActiveDays submissionCalendar } } recentAcSubmissionList(username: $username, limit: 20) { title titleSlug timestamp } }';
+  const params=new URLSearchParams({query,variables:JSON.stringify({username,year})});
+  const url='https://proxy.cors.dev/https://leetcode.com/graphql?'+params.toString();
   const r=await fetch(url);if(!r.ok)throw Error('LeetCode request failed ('+r.status+')');
-  const j=await r.json();const list=j?.data?.recentAcSubmissionList||[];
-  if(!list.length)throw Error(j?.errors?.[0]?.message||'No public accepted submissions returned. Check that the username is public.');
+  const j=await r.json();
+  const user=j?.data?.matchedUser,list=j?.data?.recentAcSubmissionList||[];
+  if(!user)throw Error(j?.errors?.[0]?.message||'No public LeetCode profile found. Check the username and profile visibility.');
+  const counts=user.submitStats?.acSubmissionNum||[];
+  const total=counts.find(x=>x.difficulty==='All')?.count;
+  const easy=counts.find(x=>x.difficulty==='Easy')?.count;
+  const medium=counts.find(x=>x.difficulty==='Medium')?.count;
+  const hard=counts.find(x=>x.difficulty==='Hard')?.count;
+  const cal=user.userCalendar||{};
+  let activeDays=Number(cal.totalActiveDays)||0,streakDays=Number(cal.streak)||0;
+  try{const calendar=JSON.parse(cal.submissionCalendar||'{}');if(!activeDays)activeDays=Object.keys(calendar).length}catch{}
   const slugs=new Set(list.map(x=>x.titleSlug).filter(Boolean));let matched=0;
   for(const p of items){const slug=lcSlug(p.leetcode);if(slug&&slugs.has(slug)&&!isSolved(p)){progress[p.id]={...progress[p.id],solved:true,date:localDate()};matched++}}
   save();render();
-  $('syncStatus').textContent='LeetCode returned '+list.length+' accepted submission records; '+matched+' new roadmap matches. Requested up to 1000, but LeetCode may return fewer or cap public history. This is the maximum public fetch attempt, not guaranteed lifetime history.';
+  const fmt=v=>v===undefined?'—':v;
+  $('syncStatus').textContent='Profile: '+user.username+' · Total solved: '+fmt(total)+' (Easy '+fmt(easy)+', Medium '+fmt(medium)+', Hard '+fmt(hard)+') · Active days in '+year+': '+activeDays+' · Current streak: '+streakDays+' days. Recent accepted problems returned: '+list.length+' (LeetCode public list is capped at 20); '+matched+' new Striver roadmap matches marked solved. Total solved/activity are profile statistics; they do not reveal every solved problem title.';
  }catch(e){$('syncStatus').textContent='LeetCode sync unavailable: '+e.message}
 }
 function collectGfgRecords(node,out=[]){if(!node)return out;if(Array.isArray(node)){for(const x of node)collectGfgRecords(x,out);return out}if(typeof node==='object'){const title=node.question||node.problemName||node.problem_name||node.title||node.name;if(typeof title==='string'&&title.length>2)out.push({title,url:node.url||node.link||node.problemUrl||'',difficulty:node.difficulty||''});for(const v of Object.values(node))if(v&&typeof v==='object')collectGfgRecords(v,out)}return out}
