@@ -8,6 +8,7 @@
 <body>
 <header class="topbar">
   <a class="brand" href="#" aria-label="Striver DSA Arena home"><span class="brand-mark">A2Z</span><span class="brand-name">Striver DSA Arena</span></a>
+  <nav class="arena-nav" aria-label="Coding platforms"><a href="https://codeforces.com/contests" target="_blank" rel="noopener">Codeforces</a><a href="https://atcoder.jp/contests/" target="_blank" rel="noopener">AtCoder</a><a href="https://www.codechef.com/contests" target="_blank" rel="noopener">CodeChef</a><a href="https://cses.fi/problemset/" target="_blank" rel="noopener">CSES</a></nav>
   <div class="top-summary">
     <span><strong id="solved">0</strong><small> / <span id="total">—</span> solved</small></span>
     <span class="summary-divider"></span>
@@ -28,17 +29,19 @@
     <div class="progress-summary"><div class="progress-line"><span>Roadmap progress</span><strong id="percent">0%</strong></div><div class="track"><span id="progressBar"></span></div><span class="progress-caption" id="persistLabel">Saved on this browser</span></div>
   </section>
 
+  <section class="contest-strip"><div><strong>Contest radar</strong><span>Practice here. Compete on the official platforms.</span></div><div class="contest-links"><a href="https://codeforces.com/contests" target="_blank" rel="noopener">Upcoming contests ↗</a><a href="https://atcoder.jp/contests/" target="_blank" rel="noopener">AtCoder ↗</a><a href="https://www.codechef.com/contests" target="_blank" rel="noopener">CodeChef ↗</a></div></section>
   <section class="toolbar" aria-label="Problem filters">
     <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search problems…" autocomplete="off"></label>
     <select id="topic" aria-label="Filter by topic"><option value="">All topics</option></select>
+    <select id="difficulty" aria-label="Filter by difficulty"><option value="">All difficulty</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
     <select id="status" aria-label="Filter by status"><option value="all">All status</option><option value="todo">Unsolved</option><option value="solved">Solved</option><option value="starred">Starred</option><option value="revision">Needs revision</option></select>
-    <span class="result-count" id="loadedCount"> </span>
+    <label class="hide-solved"><input id="hideSolved" type="checkbox"> Hide solved</label><button class="button button-random" id="randomPick" type="button">↝ Random</button><span class="result-count" id="loadedCount"> </span>
   </section>
 
   <section class="table-card">
     <div class="table-wrap"><table>
-      <thead><tr><th class="col-number">#</th><th>Problem</th><th>Topic</th><th>Difficulty</th><th>Links</th><th class="col-done">Done</th><th class="col-star">★</th></tr></thead>
-      <tbody id="problemRows" aria-live="polite" aria-busy="true"><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody>
+      <thead><tr><th class="col-number">#</th><th>Problem</th><th>Topic</th><th>Difficulty</th><th>Links</th><th class="col-done">Done</th><th class="col-star">★</th><th class="col-revision">Rev.</th></tr></thead>
+      <tbody id="problemRows" aria-live="polite" aria-busy="true"><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody>
     </table></div>
   </section>
   <footer>Unofficial personal tracker · Historical dataset: 420 roadmap entries · Not affiliated with TakeUForward or TLE Eliminators.</footer>
