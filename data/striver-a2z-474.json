@@ -10,7 +10,7 @@
       "module": "Learn Important Sorting Techniques",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/selection-sort/1",
       "tuf": "",
       "video": "https://youtu.be/HGk_ypEuS24?t=167"
     },
@@ -20,7 +20,7 @@
       "module": "Learn Important Sorting Techniques",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/bubble-sort/1",
       "tuf": "",
       "video": "https://youtu.be/HGk_ypEuS24?t=1061"
     },
@@ -30,7 +30,7 @@
       "module": "Learn Important Sorting Techniques",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/insertion-sort/1",
       "tuf": "",
       "video": "https://youtu.be/HGk_ypEuS24?t=1900"
     },
@@ -40,7 +40,7 @@
       "module": "Learn Important Sorting Techniques",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/merge-sort/1",
       "tuf": "",
       "video": "https://youtu.be/ogjf7ORKfd8"
     },
@@ -70,7 +70,7 @@
       "module": "Learn Important Sorting Techniques",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/quick-sort/1",
       "tuf": "",
       "video": "https://youtu.be/WIrA4YexLRQ"
     },
@@ -90,7 +90,7 @@
       "module": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/second-largest3735/1",
       "tuf": "",
       "video": "https://youtu.be/37E9ckMDdTk?t=810"
     },
@@ -150,7 +150,7 @@
       "module": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/who-will-win-1587115621/1",
       "tuf": "",
       "video": "https://youtu.be/wvcQg43_V8U?t=2465"
     },
@@ -160,7 +160,7 @@
       "module": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1",
       "tuf": "",
       "video": "https://youtu.be/wvcQg43_V8U?t=2584"
     },
@@ -210,7 +210,7 @@
       "module": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/longest-sub-array-with-sum-k0809/1",
       "tuf": "",
       "video": "https://youtu.be/frf7qxiN2qU"
     },
@@ -300,7 +300,7 @@
       "module": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/leaders-in-an-array-1587115620/1",
       "tuf": "",
       "video": "https://youtu.be/cHrH9CQ8pmY"
     },
@@ -400,7 +400,7 @@
       "module": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/largest-subarray-with-0-sum/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=xmguZ6GbatA&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=23"
     },
@@ -410,7 +410,7 @@
       "module": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1",
       "tuf": "",
       "video": "https://youtu.be/eZr-6p0B7ME"
     },
@@ -440,7 +440,7 @@
       "module": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/find-missing-and-repeating2512/1",
       "tuf": "",
       "video": "https://youtu.be/2D0D8HE6uak"
     },
@@ -450,7 +450,7 @@
       "module": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
       "tuf": "",
       "video": "https://youtu.be/AseUmwVNaoY"
     },
@@ -490,7 +490,7 @@
       "module": "Binary Search [1D, 2D Arrays, Search Space]",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/implement-lower-bound/1",
       "tuf": "",
       "video": "https://youtu.be/6zhGS79oQ4k"
     },
@@ -500,7 +500,7 @@
       "module": "Binary Search [1D, 2D Arrays, Search Space]",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/implement-upper-bound/1",
       "tuf": "",
       "video": "https://youtu.be/6zhGS79oQ4k"
     },
@@ -610,7 +610,7 @@
       "module": "Binary Search [1D, 2D Arrays, Search Space]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/square-root/1",
       "tuf": "",
       "video": "https://youtu.be/Bsv3FPUX_BA"
     },
@@ -620,7 +620,7 @@
       "module": "Binary Search [1D, 2D Arrays, Search Space]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=WjpswYrS2nY&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=62"
     },
@@ -680,7 +680,7 @@
       "module": "Binary Search [1D, 2D Arrays, Search Space]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/aggressive-cows/1",
       "tuf": "",
       "video": "https://youtu.be/R_Mfw4ew-Vo"
     },
@@ -710,7 +710,7 @@
       "module": "Binary Search [1D, 2D Arrays, Search Space]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/the-painters-partition-problem1535/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=thUd_WJn6wk&list=PLgUwDviBIf0pMFMWuuvDNMAkoQFi-h0ZF&index=20"
     },
@@ -790,7 +790,7 @@
       "module": "Binary Search [1D, 2D Arrays, Search Space]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1",
       "tuf": "",
       "video": "https://youtu.be/Q9wXgdxJq48?si=ScI_0uzJh7yg8nrX"
     },
@@ -1150,7 +1150,7 @@
       "module": "Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/given-a-linked-list-of-0s-1s-and-2s-sort-it/1",
       "tuf": "",
       "video": "https://youtu.be/gRII7LhdJWc?si=l3qRC7w3NhY7OAqw"
     },
@@ -1190,7 +1190,7 @@
       "module": "Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/delete-all-occurrences-of-a-given-key-in-a-doubly-linked-list/1",
       "tuf": "",
       "video": "https://youtu.be/Mh0NH_SD92k?si=tCYshBRi1upMqSVz"
     },
@@ -1200,7 +1200,7 @@
       "module": "Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1",
       "tuf": "",
       "video": "https://youtu.be/YitR4dQsddE?si=iZAC259hdngV_OxC"
     },
@@ -1210,7 +1210,7 @@
       "module": "Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/remove-duplicates-from-a-sorted-doubly-linked-list/1",
       "tuf": "",
       "video": "https://youtu.be/YJKVTnOJXSY?si=AsZoNUoewetsBjr0"
     },
@@ -1240,7 +1240,7 @@
       "module": "Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/flattening-a-linked-list/1",
       "tuf": "",
       "video": "https://youtu.be/ykelywHJWLg?si=InMg9MmTHzY22NSR"
     },
@@ -1390,7 +1390,7 @@
       "module": "Recursion [PatternWise]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/subset-sums2234/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=rYkfBRtMJr8&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=52"
     },
@@ -1429,7 +1429,7 @@
       "title": "Palindrome partitioning",
       "module": "Recursion [PatternWise]",
       "difficulty": "Hard",
-      "leetcode": "",
+      "leetcode": "https://leetcode.com/problems/palindrome-partitioning/",
       "gfg": "",
       "tuf": "",
       "video": "https://youtu.be/_H8V5hJUGd0"
@@ -1460,7 +1460,7 @@
       "module": "Recursion [PatternWise]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=bLGZhJlt4y0&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=60"
     },
@@ -1480,7 +1480,7 @@
       "module": "Recursion [PatternWise]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=wuVwUK25Rfc&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=59"
     },
@@ -1620,7 +1620,7 @@
       "module": "Bit Manipulation [Concepts & Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/find-xor-of-numbers-from-l-to-r/1",
       "tuf": "",
       "video": "https://youtu.be/WqGb7159h7Q?si=uGUEbNUUaIN_6Vvr"
     },
@@ -1650,7 +1650,7 @@
       "module": "Bit Manipulation [Concepts & Problems]",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/all-divisors-of-a-number/1",
       "tuf": "",
       "video": "https://youtu.be/1xNbjMdbjug?t=1580"
     },
@@ -1690,7 +1690,7 @@
       "module": "Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/implement-stack-using-array/1",
       "tuf": "",
       "video": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w"
     },
@@ -1700,7 +1700,7 @@
       "module": "Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]",
       "difficulty": "Easy",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/implement-queue-using-array/1",
       "tuf": "",
       "video": "https://youtu.be/tqQ5fTamIN4?si=ofLt8Zt1ZvhikZ6w"
     },
@@ -1969,7 +1969,7 @@
       "title": "LRU Cache",
       "module": "Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]",
       "difficulty": "Medium",
-      "leetcode": "",
+      "leetcode": "https://leetcode.com/problems/lru-cache/",
       "gfg": "",
       "tuf": "",
       "video": ""
@@ -2009,7 +2009,7 @@
       "title": "Fruit Into Baskets",
       "module": "Sliding Window & Two Pointer Combined Problems",
       "difficulty": "Medium",
-      "leetcode": "",
+      "leetcode": "https://leetcode.com/problems/fruit-into-baskets/",
       "gfg": "",
       "tuf": "",
       "video": "https://youtu.be/e3bs0uA1NhQ?si=gR8pO62u-nJeFAXk"
@@ -2130,7 +2130,7 @@
       "module": "Heaps [Learning, Medium, Hard Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/min-heap-implementation/1",
       "tuf": "",
       "video": ""
     },
@@ -2290,7 +2290,7 @@
       "module": "Greedy Algorithms [Easy, Medium/Hard]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
       "tuf": "",
       "video": "https://youtu.be/1ibsQrnuEEg?si=8R2By3wpHo0zZVHE"
     },
@@ -2320,7 +2320,7 @@
       "module": "Greedy Algorithms [Easy, Medium/Hard]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/maximum-meetings-in-one-room/1",
       "tuf": "",
       "video": "https://youtu.be/mKfhTotEguk?si=2RELeq18mpmIIN3Q"
     },
@@ -2360,7 +2360,7 @@
       "module": "Greedy Algorithms [Easy, Medium/Hard]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
       "tuf": "",
       "video": "https://youtu.be/QbwltemZbRg?si=wvcemJ5BLPlTRmkG"
     },
@@ -2380,7 +2380,7 @@
       "module": "Greedy Algorithms [Easy, Medium/Hard]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/shortest-job-first/1",
       "tuf": "",
       "video": "https://youtu.be/3-QbX1iDbXs?si=IH8QZUblr01F7UoQ"
     },
@@ -2630,7 +2630,7 @@
       "module": "Binary Trees [Traversals, Medium and Hard Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
       "tuf": "",
       "video": "https://youtu.be/Et9OCDNvJ78"
     },
@@ -2640,7 +2640,7 @@
       "module": "Binary Trees [Traversals, Medium and Hard Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
       "tuf": "",
       "video": "https://youtu.be/0FtVY6I4pB8"
     },
@@ -2670,7 +2670,7 @@
       "module": "Binary Trees [Traversals, Medium and Hard Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/root-to-leaf-paths/1",
       "tuf": "",
       "video": "https://youtu.be/fmflMqVOC7k"
     },
@@ -2700,7 +2700,7 @@
       "module": "Binary Trees [Traversals, Medium and Hard Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/children-sum-parent/1",
       "tuf": "",
       "video": "https://youtu.be/fnmisPM6cVo"
     },
@@ -3000,7 +3000,7 @@
       "module": "Graphs [Concepts & Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/number-of-provinces/1",
       "tuf": "",
       "video": ""
     },
@@ -3180,7 +3180,7 @@
       "module": "Graphs [Concepts & Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/topological-sort/1",
       "tuf": "",
       "video": "https://youtu.be/5lZ0iJMrUMk"
     },
@@ -3250,7 +3250,7 @@
       "module": "Graphs [Concepts & Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/shortest-path-in-directed-acyclic-graph/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=ZUFQfFaU-8U&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=27"
     },
@@ -3330,7 +3330,7 @@
       "module": "Graphs [Concepts & Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/minimum-multiplications-to-reach-end/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=_BvEJ3VIDWw&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=39"
     },
@@ -3340,7 +3340,7 @@
       "module": "Graphs [Concepts & Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1",
       "tuf": "",
       "video": "https://youtu.be/0vVofAhAYjc"
     },
@@ -3350,7 +3350,7 @@
       "module": "Graphs [Concepts & Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=YbY8cVwWAvw&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=42"
     },
@@ -3390,7 +3390,7 @@
       "module": "Graphs [Concepts & Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/disjoint-set-union-find/1",
       "tuf": "",
       "video": "https://youtu.be/aBxjDBC4M1U"
     },
@@ -3480,7 +3480,7 @@
       "module": "Graphs [Concepts & Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/articulation-point2616/1",
       "tuf": "",
       "video": "https://youtu.be/j1QDfU21iZk"
     },
@@ -3520,7 +3520,7 @@
       "module": "Dynamic Programming [Patterns and Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/geek-jump/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=EgG3jsGoPvQ"
     },
@@ -3560,7 +3560,7 @@
       "module": "Dynamic Programming [Patterns and Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/geeks-training/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=AE39gJYuRog"
     },
@@ -3650,7 +3650,7 @@
       "module": "Dynamic Programming [Patterns and Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=ZHyb-A2Mte4"
     },
@@ -3660,7 +3660,7 @@
       "module": "Dynamic Programming [Patterns and Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/partitions-with-given-difference/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=zoilQD1kYSg"
     },
@@ -3729,7 +3729,7 @@
       "title": "Longest common subsequence",
       "module": "Dynamic Programming [Patterns and Problems]",
       "difficulty": "Hard",
-      "leetcode": "",
+      "leetcode": "https://leetcode.com/problems/longest-common-subsequence/",
       "gfg": "",
       "tuf": "",
       "video": "https://youtu.be/-zI4mrF2Pb4"
@@ -3750,7 +3750,7 @@
       "module": "Dynamic Programming [Patterns and Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1",
       "tuf": "",
       "video": "https://youtu.be/_wP9mWNPL5w"
     },
@@ -3889,7 +3889,7 @@
       "title": "Longest Increasing Subsequence",
       "module": "Dynamic Programming [Patterns and Problems]",
       "difficulty": "Medium",
-      "leetcode": "",
+      "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
       "gfg": "",
       "tuf": "",
       "video": "https://youtu.be/on2hvxBXJH4"
@@ -3940,7 +3940,7 @@
       "module": "Dynamic Programming [Patterns and Problems]",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/longest-bitonic-subsequence0824/1",
       "tuf": "",
       "video": "https://youtu.be/y4vN0WNdrlg"
     },
@@ -3960,7 +3960,7 @@
       "module": "Dynamic Programming [Patterns and Problems]",
       "difficulty": "Hard",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1",
       "tuf": "",
       "video": "https://youtu.be/vRVfmbCFW7Y"
     },
@@ -4070,7 +4070,7 @@
       "module": "Tries",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/longest-valid-word-with-all-prefixes/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=AWnBa91lThI&list=PLgUwDviBIf0pcIDCZnxhv0LkHf5KzG9zp&index=3"
     },
@@ -4080,7 +4080,7 @@
       "module": "Tries",
       "difficulty": "Medium",
       "leetcode": "",
-      "gfg": "",
+      "gfg": "https://www.geeksforgeeks.org/problems/count-of-distinct-substrings/1",
       "tuf": "",
       "video": "https://www.youtube.com/watch?v=RV0QeTyHZxo&list=PLgUwDviBIf0pcIDCZnxhv0LkHf5KzG9zp&index=4"
     },
@@ -4179,7 +4179,7 @@
       "title": "Shortest Palindrome",
       "module": "Strings",
       "difficulty": "Hard",
-      "leetcode": "",
+      "leetcode": "https://leetcode.com/problems/shortest-palindrome/",
       "gfg": "",
       "tuf": "",
       "video": ""
@@ -4204,5 +4204,11 @@
       "tuf": "",
       "video": ""
     }
-  ]
+  ],
+  "linkUpdate": {
+    "source": "Exact-title matches from geckguy/striver-a2z-sheet site/data.json; LeetCode and GeeksforGeeks links were marked verified in that dataset.",
+    "sourceUrl": "https://github.com/geckguy/striver-a2z-sheet",
+    "updatedAt": "2026-12-10",
+    "exactTitleMatchesAdded": 65
+  }
 }
