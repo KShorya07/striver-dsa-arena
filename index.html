@@ -1,12 +1,68 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>Striver DSA Arena</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="brand"><div class="logo">A2Z</div><div><h1>Striver DSA Arena</h1><p>Daily practice · consistency · progress</p></div></div><div class="header-actions"><button id="export">Export backup</button></div></header>
-<main><section class="hero"><div><span class="eyebrow">YOUR DSA ROADMAP</span><h2>One problem at a time.<br><em>Five every day.</em></h2><p>Follow the archived Striver A2Z sequence, excluding Learn the Basics. Build a streak and track progress.</p></div><div class="target"><span>DAILY TARGET</span><strong>05</strong><small>questions / day</small></div></section>
-<section class="stats"><article><small>Problems in roadmap</small><strong id="total">—</strong></article><article><small>Solved</small><strong id="solved">0</strong></article><article><small>Remaining</small><strong id="remaining">—</strong></article><article><small>Current streak</small><strong id="streak">0 days</strong></article></section>
-<section class="progress-card"><div class="progress-head"><b>Overall progress</b><b id="percent">0%</b></div><div class="track"><span id="progressBar"></span></div><div class="muted" id="persistLabel">Progress saves in this browser until cloud login is configured.</div></section>
-<section class="daily-aim"><div class="daily-aim-icon">05</div><div><span class="eyebrow">DAILY AIM</span><h3>Build consistency, five questions at a time.</h3><p>Your daily target is <strong>5 questions</strong>. Choose any problems from the roadmap that fit your learning plan.</p></div><span class="daily-aim-tag">5 QUESTIONS / DAY</span><div hidden><span id="todayDate"></span><span id="todayCount"></span><div id="todayList"></div></div></section>
-<section class="toolbar"><input id="search" placeholder="Search a problem or topic…"><select id="topic"><option value="">All topics</option></select><select id="status"><option value="all">All status</option><option value="todo">Unsolved</option><option value="solved">Solved</option><option value="starred">Starred</option><option value="revision">Needs revision</option></select></section>
-<section class="table-card"><div class="section-head"><div><span class="eyebrow">THE ROADMAP</span><h3>Problems in Striver's sequence</h3></div><span class="muted" id="loadedCount">Loading dataset…</span></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Module / Topic</th><th>Difficulty</th><th>Practice / Learn</th><th>Done</th><th>★</th></tr></thead><tbody id="problemRows"><tr><td colspan="7">Loading A2Z question bank…</td></tr></tbody></table></div></section>
-<section class="integration"><div class="integration-copy"><span class="eyebrow">ACCOUNT INTEGRATIONS</span><h3>Connect your accounts</h3><p>Connect your public usernames. LeetCode sync first tries a community API that supports requesting up to 500 recent accepted problem titles, then falls back to LeetCode's public profile and latest 20 accepted titles if that service is unavailable. The community service is unofficial and may return fewer than 500 or stop working. Previously marked solved questions are never automatically changed back to unsolved. GFG sync uses a Supabase Edge Function to request solved-question names from GFG server-side, avoiding browser CORS failures. Deploy the function once using the repository instructions.</p><div class="profile-links"><label>LeetCode username<input id="lcUsername" placeholder="Enter LeetCode username"></label><label>GeeksforGeeks username<input id="gfgUsername" placeholder="Enter GFG username"></label></div><div class="sync-actions"><button id="syncLeetCode">Sync LeetCode (up to 500 accepted)</button><button id="syncGfg">Sync GFG solved questions</button></div><p class="sync-status" id="syncStatus">Not synced yet.</p><div class="gfg-manual"><h4>Add a GFG question</h4><p>If GFG's public API does not provide question names, add them here. They will be saved in your tracker.</p><div class="profile-links"><label>Question name<input id="gfgProblemTitle" placeholder="e.g. Reverse an Array"></label><label>Question URL (optional)<input id="gfgProblemUrl" placeholder="https://www.geeksforgeeks.org/problems/..."></label><label>Difficulty<select id="gfgProblemDifficulty"><option value="">Not specified</option><option>School</option><option>Basic</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label></div><button id="addGfgProblem" type="button">Add GFG question</button></div></div>
-<div class="auth-panel"><span class="eyebrow">CLOUD PROGRESS</span><h3>Login / Sign up</h3><p>Your account progress is saved to the connected Striver Arena cloud database.</p><input id="authEmail" type="email" placeholder="Email address" autocomplete="email"><input id="authPassword" type="password" placeholder="Password (minimum 8 characters)" autocomplete="current-password"><div class="auth-actions"><button id="signUp">Create account</button><button id="signIn">Sign in</button><button id="signOut" hidden>Sign out</button></div><p class="sync-status" id="authStatus">Checking cloud login configuration…</p></div></section>
-<section class="table-card"><div class="section-head"><div><span class="eyebrow">ADMIN ONLY</span><h3>Registered users & progress</h3></div><button id="adminLoad">Load user history</button></div><p class="sync-status" id="adminStatus">Admin access must be granted securely in Supabase.</p><div class="table-wrap"><table><thead><tr><th>Email</th><th>Registration UUID</th><th>Registered</th><th>Last sign-in</th><th>Solved count</th><th>Last progress update</th></tr></thead><tbody id="adminRows"></tbody></table></div></section><footer>Unofficial personal tracker. The bundled dataset is a historical 474-item extraction, with 54 Learn the Basics items excluded (420 roadmap entries). It is not a live mirror of today's 495-item official sheet. Some questions have no verified video or LeetCode link in this snapshot. Not affiliated with TakeUForward or TLE Eliminators.</footer></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fa"><title>Striver DSA Arena</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Striver DSA Arena home"><span class="brand-mark">A2Z</span><span class="brand-name">Striver DSA Arena</span></a>
+  <div class="top-summary">
+    <span><strong id="solved">0</strong><small> / <span id="total">—</span> solved</small></span>
+    <span class="summary-divider"></span>
+    <span><strong id="streak">0 days</strong><small> streak</small></span>
+    <span class="summary-divider"></span>
+    <span><strong>5</strong><small> daily aim</small></span>
+  </div>
+  <div class="top-actions">
+    <button class="button button-quiet" id="syncOpen" type="button">Sync</button>
+    <button class="button button-quiet" id="cloudOpen" type="button">Cloud account</button>
+    <button class="button button-primary" id="export" type="button">Export</button>
+  </div>
+</header>
+
+<main>
+  <section class="workspace-heading">
+    <div><div class="eyebrow">YOUR ROADMAP</div><h1>Problem set</h1><p>Work through the A2Z sheet. Keep your progress moving.</p></div>
+    <div class="progress-summary"><div class="progress-line"><span>Roadmap progress</span><strong id="percent">0%</strong></div><div class="track"><span id="progressBar"></span></div><span class="progress-caption" id="persistLabel">Saved on this browser</span></div>
+  </section>
+
+  <section class="toolbar" aria-label="Problem filters">
+    <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search problems…" autocomplete="off"></label>
+    <select id="topic" aria-label="Filter by topic"><option value="">All topics</option></select>
+    <select id="status" aria-label="Filter by status"><option value="all">All status</option><option value="todo">Unsolved</option><option value="solved">Solved</option><option value="starred">Starred</option><option value="revision">Needs revision</option></select>
+    <span class="result-count" id="loadedCount">Loading…</span>
+  </section>
+
+  <section class="table-card">
+    <div class="table-wrap"><table>
+      <thead><tr><th class="col-number">#</th><th>Problem</th><th>Topic</th><th>Difficulty</th><th>Links</th><th class="col-done">Done</th><th class="col-star">★</th></tr></thead>
+      <tbody id="problemRows"><tr><td colspan="7" class="empty-state">Loading problem set…</td></tr></tbody>
+    </table></div>
+  </section>
+  <footer>Unofficial personal tracker · Historical dataset: 420 roadmap entries · Not affiliated with TakeUForward or TLE Eliminators.</footer>
+</main>
+
+<dialog id="syncDialog" class="app-dialog">
+  <div class="dialog-head"><div><div class="eyebrow">INTEGRATIONS</div><h2>Sync progress</h2></div><button class="icon-button" data-close="syncDialog" aria-label="Close">×</button></div>
+  <div class="dialog-body">
+    <section class="dialog-section"><h3>LeetCode</h3><p>Match accepted submissions with your roadmap.</p><label class="field-label" for="lcUsername">Username</label><input id="lcUsername" placeholder="LeetCode username" autocomplete="off"><button id="syncLeetCode" class="button button-primary" type="button">Sync LeetCode</button></section>
+    <section class="dialog-section"><h3>GeeksforGeeks</h3><p>Import solved problems from your public profile.</p><label class="field-label" for="gfgUsername">Username</label><input id="gfgUsername" placeholder="GeeksforGeeks username" autocomplete="off"><button id="syncGfg" class="button button-primary" type="button">Sync GFG</button>
+      <details class="manual-entry"><summary>Add a GFG problem manually</summary><div class="field-grid"><label class="field-label">Problem name<input id="gfgProblemTitle" placeholder="Problem name"></label><label class="field-label">Problem URL<input id="gfgProblemUrl" placeholder="https://…"></label><label class="field-label">Difficulty<select id="gfgProblemDifficulty"><option value="">Not specified</option><option>School</option><option>Basic</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label></div><button id="addGfgProblem" class="button button-quiet" type="button">Add problem</button></details>
+    </section>
+    <p class="inline-status" id="syncStatus" role="status" aria-live="polite">Not synced yet.</p>
+  </div>
+</dialog>
+
+<dialog id="accountDialog" class="app-dialog">
+  <div class="dialog-head"><div><div class="eyebrow">ACCOUNT</div><h2>Cloud progress</h2></div><button class="icon-button" data-close="accountDialog" aria-label="Close">×</button></div>
+  <div class="dialog-body">
+    <section class="dialog-section"><p>Sign in to keep your progress across devices.</p><label class="field-label" for="authEmail">Email</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"><label class="field-label" for="authPassword">Password</label><input id="authPassword" type="password" placeholder="At least 8 characters" autocomplete="current-password"><div class="button-row"><button id="signUp" class="button button-primary" type="button">Create account</button><button id="signIn" class="button button-quiet" type="button">Sign in</button><button id="signOut" class="button button-quiet" type="button" hidden>Sign out</button></div><p class="inline-status" id="authStatus" role="status" aria-live="polite">Checking account…</p></section>
+    <details class="admin-panel"><summary>Admin</summary><p class="help-text">Restricted account overview.</p><button id="adminLoad" class="button button-quiet" type="button">Load user overview</button><p class="inline-status" id="adminStatus" role="status"></p><div class="table-wrap admin-table"><table><thead><tr><th>Email</th><th>Registered</th><th>Last sign-in</th><th>Solved</th><th>Updated</th></tr></thead><tbody id="adminRows"></tbody></table></div></details>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
