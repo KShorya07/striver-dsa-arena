@@ -967,3 +967,99 @@ html[data-theme="dark"] .admin-panel,
 html[data-theme="dark"] .user-detail {border-color:#46515e!important}
 html[data-theme="dark"] .manual-entry summary,
 html[data-theme="dark"] .admin-panel summary {color:#d5dee8!important}
+
+
+/* Final global theme contrast pass: headings, dashboard labels and accent text */
+html[data-theme="light"] {
+  --heading-fg:#1f2328;
+  --body-fg:#39424e;
+  --secondary-fg:#57606a;
+  --accent-fg:#0759b8;
+  --accent-panel:#eaf2ff;
+}
+html[data-theme="dark"] {
+  --heading-fg:#f5f8fc;
+  --body-fg:#e1e8f0;
+  --secondary-fg:#c2ccd8;
+  --accent-fg:#9dccff;
+  --accent-panel:#203b59;
+}
+html[data-theme] body,
+html[data-theme] main {color:var(--body-fg)!important}
+html[data-theme] h1,
+html[data-theme] h2,
+html[data-theme] h3,
+html[data-theme] h4,
+html[data-theme] h5,
+html[data-theme] .activity-heading *,
+html[data-theme] .activity-card-head *,
+html[data-theme] .dialog-head *,
+html[data-theme] .workspace-heading h1,
+html[data-theme] .contest-strip strong,
+html[data-theme] .progress-line strong,
+html[data-theme] .activity-question-main strong,
+html[data-theme] .activity-day-summary strong,
+html[data-theme] .insight-row strong,
+html[data-theme] #activityTotal,
+html[data-theme] #activityStreak,
+html[data-theme] #revisionCount,
+html[data-theme] #activityDayTitle {
+ color:var(--heading-fg)!important;
+ -webkit-text-fill-color:var(--heading-fg)!important;
+ opacity:1!important;
+}
+html[data-theme] .activity-heading p,
+html[data-theme] .activity-card-head p,
+html[data-theme] .activity-note,
+html[data-theme] .heatmap-months,
+html[data-theme] .heatmap-days,
+html[data-theme] .heatmap-foot,
+html[data-theme] .heat-legend,
+html[data-theme] .daily-chart-legend,
+html[data-theme] .daily-bar-wrap small,
+html[data-theme] .daily-bar-value,
+html[data-theme] .insight-row,
+html[data-theme] .activity-question-main small,
+html[data-theme] .activity-empty,
+html[data-theme] .activity-day-summary span,
+html[data-theme] .dialog-section>p,
+html[data-theme] .help-text,
+html[data-theme] .field-label,
+html[data-theme] .manual-entry summary,
+html[data-theme] .admin-panel summary {
+ color:var(--secondary-fg)!important;
+ -webkit-text-fill-color:var(--secondary-fg)!important;
+ opacity:1!important;
+}
+html[data-theme] .topic-label,
+html[data-theme] .activity-question-id,
+html[data-theme] .activity-question-links a,
+html[data-theme] .daily-total,
+html[data-theme] .contest-links a {
+ color:var(--accent-fg)!important;
+ -webkit-text-fill-color:var(--accent-fg)!important;
+ opacity:1!important;
+}
+html[data-theme] .topic-label,
+html[data-theme] .activity-question,
+html[data-theme] .activity-day-summary {
+ background:var(--accent-panel)!important;
+ border-color:var(--line)!important;
+}
+html[data-theme="light"] .topic-label {border-color:#9fc2f8!important}
+html[data-theme="dark"] .topic-label {border-color:#527da8!important}
+html[data-theme] .eyebrow,
+html[data-theme] .result-count,
+html[data-theme] footer,
+html[data-theme] .top-summary,
+html[data-theme] .top-summary small {
+ color:var(--secondary-fg)!important;
+ opacity:1!important;
+}
+html[data-theme] .top-summary strong {color:var(--heading-fg)!important}
+html[data-theme] .difficulty-easy,
+html[data-theme] .difficulty-medium,
+html[data-theme] .difficulty-hard {
+ opacity:1!important;
+ -webkit-text-fill-color:currentColor!important;
+}
