@@ -20,10 +20,8 @@ function streak(){const days={};Object.values(progress).forEach(v=>{if(v.solved&
 function localDateFrom(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function render(){
  const allItems=[...items,...extraItems];const done=allItems.filter(isSolved).length,pct=allItems.length?Math.round(done/allItems.length*100):0;
- $('total').textContent=allItems.length;$('solved').textContent=done;$('remaining').textContent=allItems.length-done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';
+ $('total').textContent=allItems.length;$('solved').textContent=done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';
  const topics=[...new Set([...items,...extraItems].map(p=>p.module))],old=$('topic').value;$('topic').innerHTML='<option value="">All topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');$('topic').value=old;
- const today=todayItems(),todayDone=today.filter(isSolved).length;$('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});$('todayCount').textContent=todayDone+' / '+today.length+' completed';
- $('todayList').innerHTML=today.map(p=>'<label class="today-row"><input type="checkbox" '+(isSolved(p)?'checked':'')+' onchange="toggle(\''+esc(p.id)+'\',\'solved\',this.checked)"><span><b>'+esc(p.title)+'</b><small>'+esc(p.module)+'</small></span>'+links(p)+'</label>').join('')||'<p>Roadmap complete 🎉</p>';
  const q=$('search').value.toLowerCase(),topic=$('topic').value,status=$('status').value;
  const rows=[...items,...extraItems].map((p,i)=>({...p,order:i+1})).filter(p=>(!q||(p.title+' '+p.module).toLowerCase().includes(q))&&(!topic||p.module===topic)&&(status==='all'||status==='solved'&&isSolved(p)||status==='todo'&&!isSolved(p)||status==='starred'&&record(p).starred||status==='revision'&&record(p).revision));
  $('loadedCount').textContent=rows.length+' problems';
@@ -160,7 +158,7 @@ async function initAuth(){
 }
 function updateAuthUI(){
  $('signOut').hidden=!session;$('signIn').hidden=!!session;$('signUp').hidden=!!session;
- $('authStatus').textContent=session?'Signed in as '+session.user.email+' · cloud progress enabled':'Not signed in. Sign in to sync progress across devices.';
+ $('authStatus').textContent=session?'Signed in · cloud sync enabled':'Not signed in';
 }
 async function cloudLoad(){
  if(!session)return;
