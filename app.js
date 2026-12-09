@@ -264,10 +264,17 @@ function showUserDetails(index){
 }
 
 window.toggle=toggle;
-document.documentElement.dataset.theme='light';
-localStorage.removeItem('striver-arena-theme-v1');
-const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content='#F6F8FA';
- document.addEventListener('DOMContentLoaded',()=>{});
+
+const themeStore='striver-arena-theme-v1';
+function applyTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ const dark=theme==='dark',button=$('themeToggle');
+ if(button){button.textContent=dark?'☀ Light':'🌙 Dark';button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}
+ const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=dark?'#0d1117':'#f6f8fa';
+}
+applyTheme(localStorage.getItem(themeStore)==='dark'?'dark':'light');
+$('themeToggle')?.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem(themeStore,next);applyTheme(next)});
+
  if($('lcUsername'))$('lcUsername').value=profiles.leetcode||'';
  if($('gfgUsername'))$('gfgUsername').value=profiles.gfg||'';
  load();initAuth();
