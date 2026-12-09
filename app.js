@@ -158,22 +158,36 @@ async function initAuth(){
   supabaseClient.auth.onAuthStateChange(async(_event,s)=>{session=s;updateAuthUI();if(session)await cloudLoad()});
  }catch(e){$('authStatus').textContent='Supabase setup error: '+e.message}
 }
-function updateAuthUI(){$('signOut').hidden=!session;$('signIn').hidden=!!session;$('signUp').hidden=!!session;$('authStatus').textContent=session?'Signed in as '+session.user.email+' · cloud progress enabled':'Not signed in.'}
-async function cloudLoad(){if(!session)return;const {data,error}=await supabaseClient.from('user_progress').select('progress').eq('user_id',session.user.id).maybeSingle();if(error){$('authStatus').textContent='Cloud read failed: '+error.message;return}if(data?.progress){progress={...progress,...data.progress};localStorage.setItem(STORE,JSON.stringify(progress));render()}$('authStatus').textContent='Signed in as '+session.user.email+' · progress loaded from cloud.'}
+function updateAuthUI(){
+ $('signOut').hidden=!session;$('signIn').hidden=!!session;$('signUp').hidden=!!session;
+ $('authStatus').textContent=session?'Signed in as '+session.user.email+' · cloud progress enabled':'Not signed in. Sign in to sync progress across devices.';
+}
+async function cloudLoad(){
+ if(!session)return;
+ const {data,error}=await supabaseClient.from('user_progress').select('progress').eq('user_id',session.user.id).maybeSingle();
+ if(error){$('authStatus').textContent='Signed in, but cloud progress could not be loaded: '+error.message;return}
+ if(data?.progress){progress={...progress,...data.progress};localStorage.setItem(STORE,JSON.stringify(progress));render()}
+ $('authStatus').textContent='Signed in as '+session.user.email+' · cloud progress loaded.';
+}
 async function authAction(kind){
- if(!supabaseClient){$('authStatus').textContent='Cloud service is not configured. Check config.js and reload.';return}
+ if(!supabaseClient){$('authStatus').textContent='Cloud login is not configured. Check the Supabase URL and publishable key in config.js.';return}
  const email=$('authEmail').value.trim(),password=$('authPassword').value;
- if(!email||!password){$('authStatus').textContent='Enter your email and password.';return}
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){$('authStatus').textContent='Enter a valid email address.';return}
+ if(!password){$('authStatus').textContent='Enter your password.';return}
  if(kind==='signup'&&password.length<8){$('authStatus').textContent='Use a password with at least 8 characters.';return}
+ const buttons=[$('signUp'),$('signIn')];buttons.forEach(b=>b.disabled=true);
  $('authStatus').textContent=kind==='signup'?'Creating your account…':'Signing in…';
  try{
-  const res=kind==='signup'?await supabaseClient.auth.signUp({email,password}):await supabaseClient.auth.signInWithPassword({email,password});
-  if(res.error){$('authStatus').textContent='Authentication error: '+res.error.message;return}
+  let res;
+  if(kind==='signup')res=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:'https://kshorya07.github.io/striver-dsa-arena/'}});
+  else res=await supabaseClient.auth.signInWithPassword({email,password});
+  if(res.error)throw res.error;
   session=res.data.session;
   if(session){updateAuthUI();await cloudLoad()}
-  else if(kind==='signup'&&res.data.user)$('authStatus').textContent='Account created. Check your email for the confirmation link, then sign in. If no email arrives, check Supabase Auth email settings.';
-  else $('authStatus').textContent='No active session returned. Confirm your email or check Supabase Auth settings.';
- }catch(e){$('authStatus').textContent='Could not connect to authentication service: '+e.message}
+  else if(kind==='signup'&&res.data.user)$('authStatus').textContent='Account created. If email confirmation is enabled in Supabase, open the confirmation email, then return here and sign in. If confirmation is disabled, try signing in now.';
+  else $('authStatus').textContent='No login session was returned. Check whether email confirmation is required in Supabase Auth.';
+ }catch(e){$('authStatus').textContent='Could not '+(kind==='signup'?'create account: ':'sign in: ')+(e.message||'Unknown authentication error')}
+ finally{buttons.forEach(b=>b.disabled=false)}
 }
 ['search','topic','status'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 $('export').onclick=()=>{const b=new Blob([JSON.stringify({version:2,progress},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='striver-arena-backup.json';a.click();URL.revokeObjectURL(a.href)};
