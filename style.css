@@ -375,3 +375,30 @@ footer{font-size:11px}
  .top-summary small{font-size:11px}
  td{font-size:12px}
 }
+
+
+/* Stronger heading hierarchy — competitive programming portal scale */
+.workspace-heading h1,
+h1{font-size:36px!important;line-height:1.18;font-weight:800;letter-spacing:-1.05px;margin:6px 0 8px}
+.workspace-heading p{font-size:14px!important;line-height:1.55}
+.brand-name{font-size:18px!important;font-weight:800}
+.brand-mark{width:38px;height:38px;font-size:13px;font-weight:800}
+.arena-nav a{font-size:14px!important;font-weight:700}
+.activity-heading h2{font-size:25px!important;line-height:1.25;font-weight:800;letter-spacing:-.55px}
+.activity-card h3,
+.activity-card-head h3{font-size:16px!important;line-height:1.35;font-weight:750}
+.contest-strip strong{font-size:15px!important;font-weight:800}
+.progress-line span{font-size:13px!important;font-weight:650}
+.progress-line strong{font-size:16px!important;font-weight:800}
+th{font-size:12px!important;font-weight:800;letter-spacing:.65px;height:43px}
+td{font-size:14px!important}
+td:nth-child(2){font-size:15px!important;font-weight:700}
+.eyebrow{font-size:11px!important;font-weight:800;letter-spacing:1.35px}
+.dialog-head h2{font-size:23px!important;font-weight:800}
+.dialog-section h3{font-size:17px!important;font-weight:750}
+@media(max-width:760px){
+ .workspace-heading h1,h1{font-size:31px!important}
+ .activity-heading h2{font-size:22px!important}
+ .activity-card h3,.activity-card-head h3{font-size:15px!important}
+ td:nth-child(2){font-size:14px!important}
+}
