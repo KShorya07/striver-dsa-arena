@@ -694,3 +694,67 @@ html[data-theme="light"] .activity-heading p,html[data-theme="light"] .activity-
 html[data-theme="light"] .activity-question{background:#fff!important;border-color:#d0d7de!important}
 html[data-theme="light"] .app-dialog{background:#fff!important;color:#1f2328!important;border-color:#d0d7de!important}
 #themeToggle{min-width:76px}
+
+
+/* Striver Arena: clean light-only developer workspace */
+:root{color-scheme:light;--canvas:#f6f8fa;--surface:#fff;--surface-hover:#f3f4f6;--border:#d0d7de;--text:#1f2328;--muted:#656d76;--accent:#0969da}
+html,body{background:#f6f8fa!important;color:#1f2328!important}
+.topbar{background:#fff!important;border-bottom:1px solid #d0d7de!important;box-shadow:0 1px 2px rgba(31,35,40,.04)!important}
+.brand-name{color:#1f2328!important}
+.brand-mark{background:#0969da!important;color:#fff!important}
+.arena-nav a{color:#57606a!important}
+.arena-nav a:hover{color:#0969da!important;background:#f6f8fa!important;border-color:#0969da!important}
+.top-summary strong{color:#1f2328!important}
+.top-summary small{color:#656d76!important}
+.top-actions .button,.button-quiet{background:#fff!important;border:1px solid #d0d7de!important;color:#24292f!important}
+.top-actions .button:hover,.button-quiet:hover{background:#f3f4f6!important}
+.button-primary,.track span{background:#0969da!important;border-color:#0969da!important;color:#fff!important}
+body h1,body h2,body h3,body h4,
+.workspace-heading h1,.activity-heading h2,.activity-card h3,.activity-card-head h3,.dialog-head h2,.dialog-section h3,#activityDayTitle{color:#1f2328!important}
+.workspace-heading p,.activity-heading p,.activity-card-head p,.activity-note,.eyebrow,.progress-caption{color:#656d76!important}
+.contest-strip,.progress-summary,.activity-dashboard,.activity-card,.table-card{background:#fff!important;border:1px solid #d0d7de!important;box-shadow:none!important}
+.contest-strip{border-left:3px solid #0969da!important}
+.contest-strip strong,.progress-line strong{color:#1f2328!important}
+.contest-strip span,.progress-line span{color:#656d76!important}
+.track{background:#eaeef2!important}
+.searchbox,.toolbar select,input,textarea,select{background:#fff!important;color:#1f2328!important;border-color:#d0d7de!important}
+.searchbox:focus-within,input:focus,textarea:focus,select:focus{border-color:#0969da!important;outline-color:#0969da!important}
+th{background:#f6f8fa!important;color:#656d76!important;border-color:#d0d7de!important}
+td{color:#57606a!important;border-color:#eaeef2!important}
+td:nth-child(2){color:#1f2328!important;font-weight:500!important}
+tbody tr:hover{background:#f3f4f6!important}
+tbody tr.is-solved{background:#f6f8fa!important}
+.topic-label,.result-count,footer{color:#656d76!important}
+.difficulty-easy{background:#dafbe1!important;border-color:#aceebb!important;color:#116329!important}
+.difficulty-medium{background:#fff8c5!important;border-color:#eac54f!important;color:#7d4e00!important}
+.difficulty-hard{background:#ffebe9!important;border-color:#ffcecb!important;color:#a40e26!important}
+.links a{background:#f6f8fa!important;border-color:#d0d7de!important;color:#0969da!important}
+.star.on{color:#9a6700!important;background:#fff8c5!important}
+.revision-btn.on{color:#9a6700!important;background:#fff8c5!important}
+.button-random{background:#f6f8fa!important;border-color:#d0d7de!important;color:#0969da!important}
+.button-random:hover{background:#f3f4f6!important}
+.activity-dashboard{background:#fff!important}
+.activity-card{background:#fff!important;border-color:#d0d7de!important}
+.activity-card h3,.activity-card-head h3{color:#1f2328!important}
+.heat-cell.level-0{background:#ebedf0!important}
+.heat-cell.level-1{background:#9be9a8!important}
+.heat-cell.level-2{background:#40c463!important}
+.heat-cell.level-3{background:#30a14e!important}
+.heat-cell.level-4{background:#216e39!important}
+.heatmap-foot,.heat-legend,.heatmap-months,.heatmap-days,.daily-chart-legend,.daily-bar-value,.daily-bar-wrap small{color:#656d76!important}
+.daily-bar{background:#0969da!important}
+.daily-total{color:#0969da!important}
+.insight-row{color:#656d76!important;border-color:#eaeef2!important}
+.insight-row strong{color:#1f2328!important}
+.activity-day-summary{background:#f6f8fa!important;border-color:#d0d7de!important;color:#656d76!important}
+.activity-day-summary strong{color:#1f2328!important}
+.activity-question{background:#fff!important;border-color:#d0d7de!important}
+.activity-question-main strong{color:#1f2328!important}
+.activity-question-main small,.activity-empty{color:#656d76!important}
+.activity-question-id,.activity-question-links a{color:#0969da!important}
+.app-dialog,.activity-day-dialog{background:#fff!important;color:#1f2328!important;border:1px solid #d0d7de!important;box-shadow:0 8px 24px rgba(140,149,159,.2)!important}
+.dialog-head,.dialog-body{color:#1f2328!important;border-color:#d0d7de!important}
+.dialog-section,.admin-panel,.user-detail{border-color:#d0d7de!important}
+.dialog-section p,.help-text,.field-label{color:#656d76!important}
+.skeleton-row i{background:#eaeef2!important}
+::selection{background:#ddf4ff!important;color:#1f2328!important}
