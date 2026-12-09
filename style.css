@@ -476,3 +476,83 @@ td:nth-child(2){font-weight:500!important}
  .heat-cell,.heatmap .heat-cell{width:12px;height:12px}
  .daily-chart{height:125px;gap:5px}
 }
+
+
+/* Final visual polish: restrained professional palette and a roomier activity dashboard */
+:root{
+ --text:#263445;
+ --muted:#687789;
+ --heading:#263b52;
+ --subheading:#526579;
+ --line:#dce3ea;
+ --surface:#ffffff;
+ --surface-soft:#f7f9fb;
+ --accent:#b7793e;
+}
+body{color:#344255;background:#f2f4f7}
+h1,h2,h3,h4,
+.workspace-heading h1,.activity-heading h2,
+.activity-card h3,.activity-card-head h3,
+.dialog-head h2,.dialog-section h3,
+#activityDayTitle{color:#263b52!important}
+.workspace-heading p,.activity-heading p,
+.activity-card-head p,.contest-strip span,
+.activity-note,.progress-caption{color:#687789!important}
+.eyebrow{color:#718096!important}
+.contest-strip strong{color:#33485e!important}
+th{color:#657487!important}
+td{color:#4a596b}
+.activity-dashboard{width:100%;max-width:none;padding:26px 28px;margin-bottom:30px;background:#fff;border-color:#d9e1e9}
+.activity-heading{margin-bottom:24px}
+.activity-grid{width:100%;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:18px}
+.activity-card{background:#fbfcfd;border-color:#dfe5ec;padding:22px}
+.heatmap-card{grid-column:1/-1;padding:25px 28px}
+.activity-card h3,.activity-card-head h3{color:#30465d!important}
+.heatmap-months{grid-template-columns:repeat(53,18px);grid-auto-rows:16px;gap:6px;margin-left:34px;height:18px;color:#718096}
+.heatmap-body{gap:10px}
+.heatmap-days{grid-template-rows:repeat(7,18px);gap:6px;width:24px;color:#718096}
+.heatmap-days span{line-height:18px}
+.heatmap{grid-template-rows:repeat(7,18px);grid-auto-columns:18px;gap:6px}
+.heat-cell,.heatmap .heat-cell{width:18px;height:18px;border-radius:4px}
+.heat-cell.level-0{background:#edf1f4}
+.heat-cell.level-1{background:#dce7e1}
+.heat-cell.level-2{background:#b8cfc1}
+.heat-cell.level-3{background:#8eaf9b}
+.heat-cell.level-4{background:#648b75}
+.heat-legend .heat-cell{width:13px;height:13px}
+.heatmap-foot{font-size:12px;color:#718096;margin-top:15px}
+.daily-card,.insight-card{min-height:250px;padding:23px}
+.daily-chart{height:170px;gap:10px;border-color:#e1e7ed}
+.daily-bar{width:min(100%,19px);background:#789b88;border-radius:4px 4px 0 0}
+.daily-bar-value,.daily-bar-wrap small,.daily-chart-legend{color:#718096}
+.daily-total{color:#526f60}
+.insight-row{padding:12px 0;border-color:#e7ebf0;color:#687789}
+.insight-row strong{color:#33485e}
+.activity-day-summary{background:#f7f9fb;border-color:#dfe5ec;color:#687789}
+.activity-day-summary strong{color:#30465d}
+.activity-question{border-color:#e1e7ed}
+.activity-question-id,.activity-question-links a{color:#647d6d}
+@media(min-width:1500px){
+ .heatmap-card{padding:30px 34px}
+ .heatmap-months{grid-template-columns:repeat(53,20px);gap:7px;margin-left:38px}
+ .heatmap-days{grid-template-rows:repeat(7,20px);gap:7px;width:27px}
+ .heatmap-days span{line-height:20px}
+ .heatmap{grid-template-rows:repeat(7,20px);grid-auto-columns:20px;gap:7px}
+ .heat-cell,.heatmap .heat-cell{width:20px;height:20px}
+ .daily-card,.insight-card{min-height:275px;padding:26px}
+ .daily-chart{height:185px}
+}
+@media(max-width:900px){
+ .activity-grid{grid-template-columns:1fr}
+ .heatmap-card{grid-column:auto}
+}
+@media(max-width:760px){
+ .activity-dashboard{padding:15px}
+ .activity-card,.heatmap-card,.daily-card,.insight-card{padding:15px}
+ .heatmap-months{grid-template-columns:repeat(53,13px);gap:4px;margin-left:27px}
+ .heatmap-days{grid-template-rows:repeat(7,13px);gap:4px;width:20px}
+ .heatmap-days span{line-height:13px}
+ .heatmap{grid-template-rows:repeat(7,13px);grid-auto-columns:13px;gap:4px}
+ .heat-cell,.heatmap .heat-cell{width:13px;height:13px}
+ .daily-chart{height:140px;gap:5px}
+}
