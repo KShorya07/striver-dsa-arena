@@ -19,3 +19,35 @@ button[hidden]{display:none}
 @media(min-width:1500px){main{padding-left:64px;padding-right:64px}.table-wrap{max-height:780px}}
 @media(max-width:900px){.integration{grid-template-columns:1fr}.auth-panel{border-left:0;border-top:1px solid #30415f;padding:22px 0 0}.hero{min-height:220px}}
 @media(max-width:620px){header{padding:13px 16px}.brand h1{font-size:15px}main{padding:18px 13px 35px}.hero{padding:23px;min-height:0}.hero h2{font-size:34px;letter-spacing:-1.2px}.target{width:94px;height:94px}.target strong{font-size:32px}.target span,.target small{font-size:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats article{padding:16px;min-height:95px}.stats strong{font-size:27px}.today-card,.progress-card,.integration{padding:17px}.section-head h3,.integration h3{font-size:17px}.today-list{grid-template-columns:1fr}.toolbar{gap:7px}.toolbar #search{flex-basis:100%}.integration{gap:20px}.profile-links,.gfg-manual .profile-links{grid-template-columns:1fr}.table-card .section-head{padding-left:16px;padding-right:16px}.table-wrap{max-height:65vh}}
+
+/* Professional light corporate theme */
+
+:root{color-scheme:light;--bg:#f5f7fb;--panel:#fff;--line:#e4e9f1;--muted:#667085;--text:#172033;--accent:#315bd6;--accent2:#2449b8;--green:#16866b;--shadow:0 8px 28px rgba(20,35,65,.055)}
+body{background:var(--bg);color:var(--text)}
+header{background:rgba(255,255,255,.94);border-bottom:1px solid #e7ebf2;backdrop-filter:blur(16px)}
+.logo{background:#172b52;color:#fff;border-radius:12px;box-shadow:none}
+.brand p{color:#748096}
+button,.button{background:#fff;border:1px solid #d7deea;color:#24324a;border-radius:9px}
+button:hover,.button:hover{background:#f3f6fc;border-color:#aab9d3}
+main{max-width:1780px;padding:30px clamp(18px,4vw,64px) 48px}
+.hero{border:1px solid #233a65;border-radius:20px;background:linear-gradient(112deg,#14284b 0%,#1b3767 58%,#244b88 100%);box-shadow:0 16px 36px rgba(21,43,82,.13)}
+.hero .eyebrow{color:#b8cbff}.hero h2{color:#fff}.hero em{color:#b8ceff}.hero p{color:#d0daeb}
+.target{border-color:#ffffff65;background:#ffffff12;box-shadow:0 0 0 9px #ffffff0c}.target span,.target small,.target strong{color:#fff}
+.stats article,.progress-card,.daily-aim,.table-card,.integration{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.stats small,.daily-aim p,.integration p{color:#69768c}.stats strong,.daily-aim h3,.section-head h3,.integration h3{color:#17243b}
+.track{background:#edf0f6}.track span{background:linear-gradient(90deg,#315bd6,#6e8fe8);box-shadow:none}
+.daily-aim{display:flex;align-items:center;gap:18px;padding:19px 22px;margin-bottom:20px}
+.daily-aim-icon{width:58px;height:58px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;background:#edf2ff;color:#315bd6;font-size:23px;font-weight:850}
+.daily-aim h3{font-size:17px;margin:5px 0}.daily-aim p{margin:5px 0 0;font-size:12px;line-height:1.6}.daily-aim p strong{color:#315bd6}
+.daily-aim-tag{margin-left:auto;padding:8px 11px;border-radius:30px;background:#eef3ff;color:#315bd6;font-size:10px;font-weight:800;white-space:nowrap}
+.toolbar input:not([type=checkbox]),.toolbar select,.integration input,.integration select,.auth-panel input{background:#fff;color:#172033;border:1px solid #dce2ec;border-radius:9px}
+.toolbar input:focus,.toolbar select:focus,.integration input:focus,.auth-panel input:focus{outline:3px solid #315bd61a;border-color:#7d98e4}
+th{background:#f8f9fc;color:#69768c;border-color:#edf0f5}td{border-color:#edf0f5}tbody tr:hover{background:#f8faff}
+.links a,.integration a{color:#315bd6}.star{color:#a2adbd}.star.on{color:#e7a52b}
+.integration{grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);padding:24px}
+.profile-links label{color:#344258}.sync-status{color:#66758b}.gfg-manual{border-color:#e9edf4}.gfg-manual h4{color:#25334b}
+.auth-panel{border-color:#e7ebf2}.auth-panel .sync-status{background:#f8f9fc;border-color:#e7ebf2}
+.sync-actions button:first-child,.auth-actions button:first-child{background:#315bd6;border-color:#315bd6;color:#fff}.sync-actions button:first-child:hover,.auth-actions button:first-child:hover{background:#2449b8}
+footer{color:#8993a4}
+@media(max-width:900px){.integration{grid-template-columns:1fr}.auth-panel{border-left:0;border-top:1px solid #e7ebf2}}
+@media(max-width:620px){.daily-aim{padding:15px;gap:12px;flex-wrap:wrap}.daily-aim-icon{width:48px;height:48px}.daily-aim h3{font-size:15px}.daily-aim-tag{margin-left:60px}.integration{padding:17px}.profile-links,.gfg-manual .profile-links{grid-template-columns:1fr}}
