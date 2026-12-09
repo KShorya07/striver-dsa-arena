@@ -1,6 +1,7 @@
 const DATA_URL='data/striver-a2z-474.json';
 const STORE='striver-arena-progress-v2', START='2026-12-10';
-const LC_USER='GkTvRQNsvW', GFG_USER='khandelwalyrdy';
+const PROFILE_STORE='striver-arena-profiles-v1';
+let profiles=JSON.parse(localStorage.getItem(PROFILE_STORE)||'{"leetcode":"","gfg":""}');
 let items=[], extraItems=JSON.parse(localStorage.getItem('striver-arena-extra-v1')||'[]'), progress=JSON.parse(localStorage.getItem(STORE)||'{}'), supabaseClient=null, session=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,40 +31,31 @@ function render(){
 }
 async function load(){try{const r=await fetch(DATA_URL);if(!r.ok)throw Error('Question dataset could not be loaded');const d=await r.json();items=d.items||[];if(!items.length)throw Error('Dataset is empty');render()}catch(e){$('problemRows').innerHTML='<tr><td colspan="7">'+esc(e.message)+'</td></tr>';$('loadedCount').textContent='Dataset unavailable'}}
 function lcSlug(url){try{return new URL(url).pathname.split('/').filter(Boolean)[1]||''}catch{return ''}}
-function importLifetime(data){
- const list=Array.isArray(data)?data:(data.acceptedUniqueProblems||data.submissions||data.accepted||data.records||[]);
- if(!list.length)throw Error('No problem records found in this JSON file.');
- const known=new Set(extraItems.map(p=>p.id));let added=0,matched=0;
- for(const x of list){
-  const slug=String(x.titleSlug||x.title_slug||x.slug||'').trim(),title=String(x.title||x.titleName||x.title_name||slug).trim();
-  if(!title)continue;
-  const match=items.find(p=>slug&&p.leetcode&&p.leetcode.includes('/'+slug+'/'));
-  if(match){if(!isSolved(match)){progress[match.id]={...progress[match.id],solved:true,date:localDate()};matched++}continue}
-  const id='external-lc-'+(slug||title.toLowerCase().replace(/[^a-z0-9]+/g,'-'));
-  if(known.has(id))continue;
-  extraItems.push({id,title,module:'LeetCode Added',difficulty:x.difficulty||'—',leetcode:slug?'https://leetcode.com/problems/'+slug+'/':'',gfg:'',tuf:'',video:''});
-  progress[id]={solved:true,date:localDate()};known.add(id);added++;
- }
- save();render();$('syncStatus').textContent='Lifetime import finished: '+matched+' roadmap questions marked solved; '+added+' additional LeetCode questions added.';
-}
 async function syncLeetCode(){
- $('syncStatus').textContent='Checking recent accepted LeetCode submissions…';
+ const username=$('lcUsername').value.trim().replace(/^@/,'');
+ if(!username){$('syncStatus').textContent='Enter your LeetCode username first.';return}
+ profiles.leetcode=username;localStorage.setItem(PROFILE_STORE,JSON.stringify(profiles));
+ $('syncStatus').textContent='Requesting the largest public LeetCode submission list available…';
  try{
-  const query='{ recentAcSubmissionList(username: "'+LC_USER+'", limit: 20) { title titleSlug timestamp } }';
+  const query='{ recentAcSubmissionList(username: "'+username.replace(/["\\]/g,'')+'", limit: 1000) { title titleSlug timestamp } }';
   const url='https://proxy.cors.dev/https://leetcode.com/graphql/?query='+encodeURIComponent(query);
-  const r=await fetch(url);if(!r.ok)throw Error('LeetCode request failed ('+r.status+')');const j=await r.json();const list=j?.data?.recentAcSubmissionList||[];
-  if(!list.length)throw Error('No public recent accepted submissions were returned.');
+  const r=await fetch(url);if(!r.ok)throw Error('LeetCode request failed ('+r.status+')');
+  const j=await r.json();const list=j?.data?.recentAcSubmissionList||[];
+  if(!list.length)throw Error(j?.errors?.[0]?.message||'No public accepted submissions returned. Check that the username is public.');
   const slugs=new Set(list.map(x=>x.titleSlug).filter(Boolean));let matched=0;
   for(const p of items){const slug=lcSlug(p.leetcode);if(slug&&slugs.has(slug)&&!isSolved(p)){progress[p.id]={...progress[p.id],solved:true,date:localDate()};matched++}}
-  save();render();$('syncStatus').textContent='LeetCode checked '+list.length+' recent accepted submissions; matched '+matched+' new roadmap questions. This is not full lifetime history (public endpoint limit: 20).';
- }catch(e){$('syncStatus').textContent='LeetCode sync unavailable: '+e.message+'. You can still mark questions manually.'}
+  save();render();
+  $('syncStatus').textContent='LeetCode returned '+list.length+' accepted submission records; '+matched+' new roadmap matches. Requested up to 1000, but LeetCode may return fewer or cap public history. This is the maximum public fetch attempt, not guaranteed lifetime history.';
+ }catch(e){$('syncStatus').textContent='LeetCode sync unavailable: '+e.message}
 }
-function collectGfgRecords(node,out=[]){if(!node)return out;if(Array.isArray(node)){for(const x of node)collectGfgRecords(x,out);return out}if(typeof node==='object'){const title=node.question||node.problemName||node.problem_name||node.title||node.name;if(typeof title==='string'&&title.length>2)out.push({title,url:node.url||node.link||node.problemUrl||'',difficulty:node.difficulty||''});for(const v of Object.values(node))if(v&&typeof v==='object')collectGfgRecords(v,out)}return out}\nfunction collectProblemNames(node,out=[]){if(!node)return out;if(Array.isArray(node)){for(const x of node)collectProblemNames(x,out);return out}if(typeof node==='object'){const title=node.question||node.problemName||node.problem_name||node.title||node.name;if(typeof title==='string'&&title.length>2)out.push(title);for(const [k,v] of Object.entries(node))if(typeof v==='object')collectProblemNames(v,out)}return out}
+function collectGfgRecords(node,out=[]){if(!node)return out;if(Array.isArray(node)){for(const x of node)collectGfgRecords(x,out);return out}if(typeof node==='object'){const title=node.question||node.problemName||node.problem_name||node.title||node.name;if(typeof title==='string'&&title.length>2)out.push({title,url:node.url||node.link||node.problemUrl||'',difficulty:node.difficulty||''});for(const v of Object.values(node))if(v&&typeof v==='object')collectGfgRecords(v,out)}return out}
+function collectProblemNames(node,out=[]){if(!node)return out;if(Array.isArray(node)){for(const x of node)collectProblemNames(x,out);return out}if(typeof node==='object'){const title=node.question||node.problemName||node.problem_name||node.title||node.name;if(typeof title==='string'&&title.length>2)out.push(title);for(const [k,v] of Object.entries(node))if(typeof v==='object')collectProblemNames(v,out)}return out}
 function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
 async function syncGfg(){
+ const username=$('gfgUsername').value.trim();if(!username){$('syncStatus').textContent='Enter your GeeksforGeeks username first.';return}profiles.gfg=username;localStorage.setItem(PROFILE_STORE,JSON.stringify(profiles));
  $('syncStatus').textContent='Checking public GeeksforGeeks solved-problem data…';
  try{
-  const r=await fetch('https://gfg-stats.tashif.codes/'+encodeURIComponent(GFG_USER)+'/solved-problems');if(!r.ok)throw Error('GFG stats service returned '+r.status);
+  const r=await fetch('https://gfg-stats.tashif.codes/'+encodeURIComponent($('gfgUsername').value.trim())+'/solved-problems');if(!r.ok)throw Error('GFG stats service returned '+r.status);
   const j=await r.json();const names=[...new Set(collectProblemNames(j.data||j).map(norm))];if(!names.length)throw Error('The public service returned profile stats but no individual solved-problem names.');
   const records=collectGfgRecords(j.data||j),seen=new Set(extraItems.map(p=>p.id));let matched=0,added=0;
   for(const x of records){const n=norm(x.title);const match=items.find(p=>norm(p.title)===n);if(match){if(!isSolved(match)){progress[match.id]={...progress[match.id],solved:true,date:localDate()};matched++}continue}
@@ -89,8 +81,10 @@ async function authAction(kind){if(!supabaseClient){$('authStatus').textContent=
 $('export').onclick=()=>{const b=new Blob([JSON.stringify({version:2,progress},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='striver-arena-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('importFile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());progress=d.progress||d;save();render()}catch{$('persistLabel').textContent='Backup file could not be read.'}};
 $('syncLeetCode').onclick=syncLeetCode;$('syncGfg').onclick=syncGfg;$('signUp').onclick=()=>authAction('signup');$('signIn').onclick=()=>authAction('signin');$('signOut').onclick=async()=>{await supabaseClient.auth.signOut();session=null;updateAuthUI()};
-$('lcImportFile').onchange=async e=>{try{const f=e.target.files[0];if(f)importLifetime(JSON.parse(await f.text()))}catch(err){$('syncStatus').textContent='Import failed: '+err.message}e.target.value=''};
-$('lcImportFile').onchange=async e=>{try{const f=e.target.files[0];if(f)importLifetime(JSON.parse(await f.text()))}catch(err){$('syncStatus').textContent='Import failed: '+err.message}e.target.value=''};
 $('adminLoad').onclick=loadAdminUsers;
 async function loadAdminUsers(){if(!session){$('adminStatus').textContent='Sign in first with the admin account.';return}$('adminStatus').textContent='Loading registered accounts…';const {data,error}=await supabaseClient.rpc('admin_user_overview');if(error){$('adminStatus').textContent='Admin access denied or SQL not yet applied: '+error.message;return}$('adminRows').innerHTML=(data||[]).map(u=>'<tr><td>'+esc(u.email||'—')+'</td><td><code>'+esc(u.user_id)+'</code></td><td>'+esc(new Date(u.created_at).toLocaleString())+'</td><td>'+esc(u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleString():'—')+'</td><td>'+Object.values(u.progress||{}).filter(v=>v.solved).length+'</td><td>'+esc(u.updated_at?new Date(u.updated_at).toLocaleString():'—')+'</td></tr>').join('')||'<tr><td colspan="6">No accounts yet.</td></tr>';$('adminStatus').textContent='Loaded '+(data||[]).length+' accounts. Shows account metadata and saved tracker progress only.'}
-window.toggle=toggle;load();initAuth();
+window.toggle=toggle;
+ document.addEventListener('DOMContentLoaded',()=>{});
+ if($('lcUsername'))$('lcUsername').value=profiles.leetcode||'';
+ if($('gfgUsername'))$('gfgUsername').value=profiles.gfg||'';
+ load();initAuth();
