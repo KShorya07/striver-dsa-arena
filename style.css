@@ -421,3 +421,19 @@ td:nth-child(2){font-size:15px!important;font-weight:700}
 .activity-question-links a:hover{text-decoration:underline}
 .activity-empty{padding:22px;text-align:center;color:#8792a1;font-size:13px}
 @media(max-width:520px){.activity-question{align-items:flex-start;flex-direction:column;gap:8px}.activity-question-links{justify-content:flex-start}.activity-day-dialog .dialog-body{padding:12px}}
+
+
+/* Heading color refinement and softer highlight emphasis */
+h1,.workspace-heading h1,
+.activity-heading h2,
+.activity-card h3,.activity-card-head h3,
+.dialog-head h2,.dialog-section h3,
+#activityDayTitle,
+h2,h3,h4{color:#355f86!important}
+.workspace-heading h1,.activity-heading h2,.activity-card h3,
+.activity-card-head h3,.dialog-head h2,.dialog-section h3,
+h2,h3,h4{font-weight:600!important;letter-spacing:-.25px}
+td:nth-child(2){font-weight:500!important}
+.activity-question-main strong{font-weight:500!important}
+.contest-strip strong,.progress-line strong{font-weight:650!important}
+.highlight,.is-highlighted,.highlighted{font-weight:500!important}
