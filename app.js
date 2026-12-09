@@ -192,7 +192,31 @@ $('export').onclick=()=>{const b=new Blob([JSON.stringify({version:2,progress},n
 
 $('syncLeetCode').onclick=syncLeetCode;$('syncGfg').onclick=syncGfg;$('addGfgProblem').onclick=addManualGfgQuestion;$('signUp').onclick=()=>authAction('signup');$('signIn').onclick=()=>authAction('signin');$('signOut').onclick=async()=>{await supabaseClient.auth.signOut();session=null;updateAuthUI()};
 $('adminLoad').onclick=loadAdminUsers;
-async function loadAdminUsers(){if(!session){$('adminStatus').textContent='Sign in with an admin account.';return}$('adminStatus').textContent='Loading…';const {data,error}=await supabaseClient.rpc('admin_user_overview');if(error){$('adminStatus').textContent='Admin access unavailable.';return}$('adminRows').innerHTML=(data||[]).map(u=>'<tr><td>'+esc(u.email||'—')+'</td><td>'+esc(new Date(u.created_at).toLocaleDateString())+'</td><td>'+esc(u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleDateString():'—')+'</td><td>'+Object.values(u.progress||{}).filter(v=>v.solved).length+'</td><td>'+esc(u.updated_at?new Date(u.updated_at).toLocaleDateString():'—')+'</td></tr>').join('')||'<tr><td colspan="5">No accounts yet.</td></tr>';$('adminStatus').textContent='Loaded '+(data||[]).length+' accounts.'}
+$('closeUserDetail').onclick=()=>{$('userDetail').hidden=true};
+let adminUsers=[];
+function loadAdminUsers(){
+ if(!session){$('adminStatus').textContent='Sign in with an admin account.';return}
+ $('adminStatus').textContent='Loading user directory…';
+ supabaseClient.rpc('admin_user_overview').then(({data,error})=>{
+  if(error){$('adminStatus').textContent='Admin access unavailable. This account needs the admin role.';return}
+  adminUsers=data||[];
+  $('adminRows').innerHTML=adminUsers.map((u,i)=>'<tr><td>'+esc(u.email||'—')+'</td><td>'+esc(u.created_at?new Date(u.created_at).toLocaleDateString():'—')+'</td><td>'+esc(u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleDateString():'—')+'</td><td>'+Object.values(u.progress||{}).filter(v=>v.solved).length+'</td><td>'+esc(u.updated_at?new Date(u.updated_at).toLocaleDateString():'—')+'</td><td><button class="button button-quiet user-view" data-user-index="'+i+'" type="button">View</button></td></tr>').join('')||'<tr><td colspan="6">No accounts yet.</td></tr>';
+  $('adminStatus').textContent=adminUsers.length+' accounts';
+  $('adminRows').querySelectorAll('[data-user-index]').forEach(button=>button.addEventListener('click',()=>showUserDetails(Number(button.dataset.userIndex))));
+ }).catch(()=>{$('adminStatus').textContent='Could not load user directory.'});
+}
+function showUserDetails(index){
+ const user=adminUsers[index];if(!user)return;
+ const state=user.progress||{},all=[...items,...extraItems],known=new Map(all.map(p=>[p.id,p]));
+ const entries=Object.entries(state).map(([id,value])=>({id,value:value||{},problem:known.get(id)}));
+ const solved=entries.filter(x=>x.value.solved),starred=entries.filter(x=>x.value.starred),revision=entries.filter(x=>x.value.revision);
+ $('userDetailEmail').textContent=user.email||'User account';
+ $('userDetailMeta').textContent='Joined '+(user.created_at?new Date(user.created_at).toLocaleString():'—')+' · Last sign-in '+(user.last_sign_in_at?new Date(user.last_sign_in_at).toLocaleString():'—');
+ $('userMetrics').innerHTML='<div><strong>'+solved.length+'</strong><span>Solved</span></div><div><strong>'+starred.length+'</strong><span>Starred</span></div><div><strong>'+revision.length+'</strong><span>Revision</span></div><div><strong>'+entries.length+'</strong><span>Tracked</span></div>';
+ $('userProblemList').innerHTML=solved.length?solved.map(x=>'<div class="user-problem"><span>'+esc(x.problem?.title||'Custom / external problem')+'</span><small>'+esc(x.problem?.module||'Other')+'</small></div>').join(''):'<p class="help-text">No solved roadmap problems recorded yet.</p>';
+ $('userDetail').hidden=false;
+}
+
 window.toggle=toggle;
  document.addEventListener('DOMContentLoaded',()=>{});
  if($('lcUsername'))$('lcUsername').value=profiles.leetcode||'';
