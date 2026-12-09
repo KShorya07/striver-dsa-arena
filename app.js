@@ -146,7 +146,7 @@ async function syncGfg(){
    if(match){if(!wasSolved)matched++}else if(extraItems.length>before)added++;
   }
   save();render();$('syncStatus').textContent='GFG '+username+': fetched '+rows.length+' solved questions. '+matched+' Striver questions matched and '+added+' GFG-only questions added. Existing solved progress was preserved.';
- }catch(e){$('syncStatus').textContent='GFG sync failed: '+(e.message||'Unknown error')+'. The server-side Supabase function must be deployed once; see the GFG sync setup instructions in the repository README. Manual question addition is available below.'}
+ }catch(e){$('syncStatus').textContent='GFG sync failed: '+(e.message||'Unknown error')+'. The function is deployed, but GFG did not provide a usable solved-question list. Manual question addition is available below.'}
 }
 async function initAuth(){
  const c=window.APP_CONFIG||{};
