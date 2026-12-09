@@ -556,3 +556,70 @@ td{color:#4a596b}
  .heat-cell,.heatmap .heat-cell{width:13px;height:13px}
  .daily-chart{height:140px;gap:5px}
 }
+
+
+/* Professional palette reset: neutral workspace, navy typography, one blue accent */
+:root{
+  --text:#253247;
+  --muted:#66758a;
+  --heading:#1f3552;
+  --subheading:#53657c;
+  --line:#dce3ec;
+  --surface:#ffffff;
+  --surface-soft:#f6f8fb;
+  --accent:#356da8;
+}
+body{background:#f4f6f9!important;color:#344256!important}
+.topbar{background:#17263a!important;border-color:#263a53!important}
+.brand-name{color:#f4f7fb!important}
+.arena-nav a{color:#c5d0de!important}
+.arena-nav a:hover{color:#fff!important;border-color:#7ea6d2!important}
+h1,h2,h3,h4,
+.workspace-heading h1,.activity-heading h2,
+.activity-card h3,.activity-card-head h3,
+.dialog-head h2,.dialog-section h3,
+#activityDayTitle{color:#1f3552!important}
+.workspace-heading p,.activity-heading p,
+.activity-card-head p,.contest-strip span,
+.activity-note,.progress-caption,
+.eyebrow{color:#68788d!important}
+.contest-strip,.progress-summary,.activity-dashboard,
+.activity-card,.table-card{background:#fff!important;border-color:#dce3ec!important}
+.contest-strip{border-left-color:#477fb6!important}
+.contest-strip strong,.progress-line strong{color:#304963!important}
+.progress-line span,th{color:#66768a!important}
+.track span,.button-primary{background:#477fb6!important;border-color:#477fb6!important}
+.button-primary{color:#fff!important}
+.button-random{background:#f2f6fb!important;border-color:#d6e2ef!important;color:#365f8a!important}
+.button-random:hover{background:#eaf1f8!important}
+td{color:#4b5a6e!important}
+td:nth-child(2){color:#2d4058!important}
+tbody tr:hover{background:#f5f8fc!important}
+.difficulty-easy{background:#edf3f8!important;border-color:#dce7f1!important;color:#456b8f!important}
+.difficulty-medium{background:#f5f2eb!important;border-color:#e9e1d1!important;color:#8a7045!important}
+.difficulty-hard{background:#f5eeee!important;border-color:#eadede!important;color:#946565!important}
+.links a[href*="leetcode"],.links a[href*="geeksforgeeks"],.links a[href*="youtube"]{background:#f3f6fa!important;border-color:#e0e6ee!important;color:#52677f!important}
+.star.on{color:#a98243!important;background:#f7f3eb!important}
+.revision-btn.on{color:#456b8f!important;background:#edf3f8!important}
+.activity-dashboard{background:#fff!important;border-color:#dce3ec!important}
+.activity-card{background:#fbfcfe!important;border-color:#e1e7ef!important}
+.activity-card h3,.activity-card-head h3{color:#304963!important}
+.heat-cell.level-0{background:#edf1f6!important}
+.heat-cell.level-1{background:#d9e5f1!important}
+.heat-cell.level-2{background:#aec7df!important}
+.heat-cell.level-3{background:#7fa5ca!important}
+.heat-cell.level-4{background:#477fb6!important}
+.heatmap-foot,.heat-legend,.heatmap-months,.heatmap-days{color:#748398!important}
+.daily-bar{background:#6f96bd!important}
+.daily-total{color:#365f8a!important}
+.daily-bar-value,.daily-bar-wrap small,.daily-chart-legend{color:#748398!important}
+.insight-row{color:#68788d!important;border-color:#e6ebf1!important}
+.insight-row strong{color:#304963!important}
+.activity-day-summary{background:#f6f8fb!important;border-color:#dce3ec!important;color:#68788d!important}
+.activity-day-summary strong{color:#1f3552!important}
+.activity-question{border-color:#e1e7ef!important}
+.activity-question-id,.activity-question-links a{color:#426f9d!important}
+.activity-question-links a:hover{color:#244e7a!important}
+.activity-empty{color:#748398!important}
+a{ text-underline-offset:2px }
+::selection{background:#dce9f6;color:#1f3552}
