@@ -76,10 +76,24 @@ async function initAuth(){
 }
 function updateAuthUI(){$('signOut').hidden=!session;$('signIn').hidden=!!session;$('signUp').hidden=!!session;$('authStatus').textContent=session?'Signed in as '+session.user.email+' · cloud progress enabled':'Not signed in.'}
 async function cloudLoad(){if(!session)return;const {data,error}=await supabaseClient.from('user_progress').select('progress').eq('user_id',session.user.id).maybeSingle();if(error){$('authStatus').textContent='Cloud read failed: '+error.message;return}if(data?.progress){progress={...progress,...data.progress};localStorage.setItem(STORE,JSON.stringify(progress));render()}$('authStatus').textContent='Signed in as '+session.user.email+' · progress loaded from cloud.'}
-async function authAction(kind){if(!supabaseClient){$('authStatus').textContent='Cloud login needs Supabase URL and anon key in config.js first.';return}const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password){$('authStatus').textContent='Enter your email and password.';return}const res=kind==='signup'?await supabaseClient.auth.signUp({email,password}):await supabaseClient.auth.signInWithPassword({email,password});if(res.error){$('authStatus').textContent=res.error.message;return}session=res.data.session;updateAuthUI();if(session)await cloudLoad();else $('authStatus').textContent='Check your email to confirm your account, then sign in.'}
+async function authAction(kind){
+ if(!supabaseClient){$('authStatus').textContent='Cloud service is not configured. Check config.js and reload.';return}
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||!password){$('authStatus').textContent='Enter your email and password.';return}
+ if(kind==='signup'&&password.length<8){$('authStatus').textContent='Use a password with at least 8 characters.';return}
+ $('authStatus').textContent=kind==='signup'?'Creating your account…':'Signing in…';
+ try{
+  const res=kind==='signup'?await supabaseClient.auth.signUp({email,password}):await supabaseClient.auth.signInWithPassword({email,password});
+  if(res.error){$('authStatus').textContent='Authentication error: '+res.error.message;return}
+  session=res.data.session;
+  if(session){updateAuthUI();await cloudLoad()}
+  else if(kind==='signup'&&res.data.user)$('authStatus').textContent='Account created. Check your email for the confirmation link, then sign in. If no email arrives, check Supabase Auth email settings.';
+  else $('authStatus').textContent='No active session returned. Confirm your email or check Supabase Auth settings.';
+ }catch(e){$('authStatus').textContent='Could not connect to authentication service: '+e.message}
+}
 ['search','topic','status'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 $('export').onclick=()=>{const b=new Blob([JSON.stringify({version:2,progress},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='striver-arena-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('importFile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());progress=d.progress||d;save();render()}catch{$('persistLabel').textContent='Backup file could not be read.'}};
+
 $('syncLeetCode').onclick=syncLeetCode;$('syncGfg').onclick=syncGfg;$('signUp').onclick=()=>authAction('signup');$('signIn').onclick=()=>authAction('signin');$('signOut').onclick=async()=>{await supabaseClient.auth.signOut();session=null;updateAuthUI()};
 $('adminLoad').onclick=loadAdminUsers;
 async function loadAdminUsers(){if(!session){$('adminStatus').textContent='Sign in first with the admin account.';return}$('adminStatus').textContent='Loading registered accounts…';const {data,error}=await supabaseClient.rpc('admin_user_overview');if(error){$('adminStatus').textContent='Admin access denied or SQL not yet applied: '+error.message;return}$('adminRows').innerHTML=(data||[]).map(u=>'<tr><td>'+esc(u.email||'—')+'</td><td><code>'+esc(u.user_id)+'</code></td><td>'+esc(new Date(u.created_at).toLocaleString())+'</td><td>'+esc(u.last_sign_in_at?new Date(u.last_sign_in_at).toLocaleString():'—')+'</td><td>'+Object.values(u.progress||{}).filter(v=>v.solved).length+'</td><td>'+esc(u.updated_at?new Date(u.updated_at).toLocaleString():'—')+'</td></tr>').join('')||'<tr><td colspan="6">No accounts yet.</td></tr>';$('adminStatus').textContent='Loaded '+(data||[]).length+' accounts. Shows account metadata and saved tracker progress only.'}
