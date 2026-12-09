@@ -1,14 +1,14 @@
 const DATA_URL='data/striver-a2z-474.json';
 const STORE='striver-arena-progress-v2', START='2026-12-10';
 const LC_USER='GkTvRQNsvW', GFG_USER='khandelwalyrdy';
-let items=[], progress=JSON.parse(localStorage.getItem(STORE)||'{}'), supabaseClient=null, session=null;
+let items=[], extraItems=JSON.parse(localStorage.getItem('striver-arena-extra-v1')||'[]'), progress=JSON.parse(localStorage.getItem(STORE)||'{}'), supabaseClient=null, session=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const record=p=>progress[p.id]||{};
 const isSolved=p=>!!record(p).solved;
 const validUrl=u=>/^https?:\/\//i.test(u||'');
-function save(){localStorage.setItem(STORE,JSON.stringify(progress));$('persistLabel').textContent=session?'Cloud account connected · saved locally and synced':'Saved on this browser · '+new Date().toLocaleTimeString();if(session)cloudSave();}
+function save(){localStorage.setItem(STORE,JSON.stringify(progress));localStorage.setItem('striver-arena-extra-v1',JSON.stringify(extraItems));$('persistLabel').textContent=session?'Cloud account connected · saved locally and synced':'Saved on this browser · '+new Date().toLocaleTimeString();if(session)cloudSave();}
 let saveTimer=null;
 function cloudSave(){clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{if(!session||!supabaseClient)return;const {error}=await supabaseClient.from('user_progress').upsert({user_id:session.user.id,progress:progress,updated_at:new Date().toISOString()});if(error)$('persistLabel').textContent='Local save OK · cloud save error: '+error.message;else $('persistLabel').textContent='Saved to your cloud account · '+new Date().toLocaleTimeString()},500)}
 function links(p){const a=[];if(validUrl(p.leetcode))a.push(['LC',p.leetcode]);if(validUrl(p.gfg))a.push(['GFG',p.gfg]);if(validUrl(p.tuf))a.push(['TUF',p.tuf]);if(validUrl(p.video))a.push(['Video',p.video]);return a.map(x=>'<a target="_blank" rel="noopener" href="'+esc(x[1])+'">'+x[0]+'</a>').join(' ')||'<span class="muted">—</span>'}
@@ -18,18 +18,34 @@ function todayItems(){return items.slice(dayNum()*5,dayNum()*5+5)}
 function streak(){const days={};Object.values(progress).forEach(v=>{if(v.solved&&v.date)days[v.date]=true});let cur=new Date();cur.setHours(0,0,0,0);let n=0;while(days[localDateFrom(cur)]){n++;cur.setDate(cur.getDate()-1)}return n}
 function localDateFrom(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function render(){
- const done=items.filter(isSolved).length,pct=items.length?Math.round(done/items.length*100):0;
- $('total').textContent=items.length;$('solved').textContent=done;$('remaining').textContent=items.length-done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';
- const topics=[...new Set(items.map(p=>p.module))],old=$('topic').value;$('topic').innerHTML='<option value="">All topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');$('topic').value=old;
+ const allItems=[...items,...extraItems];const done=allItems.filter(isSolved).length,pct=allItems.length?Math.round(done/allItems.length*100):0;
+ $('total').textContent=allItems.length;$('solved').textContent=done;$('remaining').textContent=allItems.length-done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';
+ const topics=[...new Set([...items,...extraItems].map(p=>p.module))],old=$('topic').value;$('topic').innerHTML='<option value="">All topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');$('topic').value=old;
  const today=todayItems(),todayDone=today.filter(isSolved).length;$('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});$('todayCount').textContent=todayDone+' / '+today.length+' completed';
  $('todayList').innerHTML=today.map(p=>'<label class="today-row"><input type="checkbox" '+(isSolved(p)?'checked':'')+' onchange="toggle(\''+esc(p.id)+'\',\'solved\',this.checked)"><span><b>'+esc(p.title)+'</b><small>'+esc(p.module)+'</small></span>'+links(p)+'</label>').join('')||'<p>Roadmap complete 🎉</p>';
  const q=$('search').value.toLowerCase(),topic=$('topic').value,status=$('status').value;
- const rows=items.map((p,i)=>({...p,order:i+1})).filter(p=>(!q||(p.title+' '+p.module).toLowerCase().includes(q))&&(!topic||p.module===topic)&&(status==='all'||status==='solved'&&isSolved(p)||status==='todo'&&!isSolved(p)||status==='starred'&&record(p).starred||status==='revision'&&record(p).revision));
- $('loadedCount').textContent=rows.length+' shown / '+items.length+' loaded';
+ const rows=[...items,...extraItems].map((p,i)=>({...p,order:i+1})).filter(p=>(!q||(p.title+' '+p.module).toLowerCase().includes(q))&&(!topic||p.module===topic)&&(status==='all'||status==='solved'&&isSolved(p)||status==='todo'&&!isSolved(p)||status==='starred'&&record(p).starred||status==='revision'&&record(p).revision));
+ $('loadedCount').textContent=rows.length+' shown / '+(items.length+extraItems.length)+' loaded';
  $('problemRows').innerHTML=rows.map(p=>'<tr class="'+(isSolved(p)?'is-solved':'')+'"><td>'+p.order+'</td><td><b>'+esc(p.title)+'</b></td><td>'+esc(p.module)+'</td><td>'+esc(p.difficulty||'—')+'</td><td class="links">'+links(p)+'</td><td><input aria-label="Mark solved" type="checkbox" '+(isSolved(p)?'checked':'')+' onchange="toggle(\''+esc(p.id)+'\',\'solved\',this.checked)"></td><td><button class="star '+(record(p).starred?'on':'')+'" onclick="toggle(\''+esc(p.id)+'\',\'starred\','+(!record(p).starred)+')">★</button></td></tr>').join('')||'<tr><td colspan="7">No matching problems.</td></tr>';
 }
 async function load(){try{const r=await fetch(DATA_URL);if(!r.ok)throw Error('Question dataset could not be loaded');const d=await r.json();items=d.items||[];if(!items.length)throw Error('Dataset is empty');render()}catch(e){$('problemRows').innerHTML='<tr><td colspan="7">'+esc(e.message)+'</td></tr>';$('loadedCount').textContent='Dataset unavailable'}}
 function lcSlug(url){try{return new URL(url).pathname.split('/').filter(Boolean)[1]||''}catch{return ''}}
+function importLifetime(data){
+ const list=Array.isArray(data)?data:(data.acceptedUniqueProblems||data.submissions||data.accepted||data.records||[]);
+ if(!list.length)throw Error('No problem records found in this JSON file.');
+ const known=new Set(extraItems.map(p=>p.id));let added=0,matched=0;
+ for(const x of list){
+  const slug=String(x.titleSlug||x.title_slug||x.slug||'').trim(),title=String(x.title||x.titleName||x.title_name||slug).trim();
+  if(!title)continue;
+  const match=items.find(p=>slug&&p.leetcode&&p.leetcode.includes('/'+slug+'/'));
+  if(match){if(!isSolved(match)){progress[match.id]={...progress[match.id],solved:true,date:localDate()};matched++}continue}
+  const id='external-lc-'+(slug||title.toLowerCase().replace(/[^a-z0-9]+/g,'-'));
+  if(known.has(id))continue;
+  extraItems.push({id,title,module:'LeetCode Added',difficulty:x.difficulty||'—',leetcode:slug?'https://leetcode.com/problems/'+slug+'/':'',gfg:'',tuf:'',video:''});
+  progress[id]={solved:true,date:localDate()};known.add(id);added++;
+ }
+ save();render();$('syncStatus').textContent='Lifetime import finished: '+matched+' roadmap questions marked solved; '+added+' additional LeetCode questions added.';
+}
 async function syncLeetCode(){
  $('syncStatus').textContent='Checking recent accepted LeetCode submissions…';
  try{
@@ -70,4 +86,5 @@ async function authAction(kind){if(!supabaseClient){$('authStatus').textContent=
 $('export').onclick=()=>{const b=new Blob([JSON.stringify({version:2,progress},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='striver-arena-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('importFile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());progress=d.progress||d;save();render()}catch{$('persistLabel').textContent='Backup file could not be read.'}};
 $('syncLeetCode').onclick=syncLeetCode;$('syncGfg').onclick=syncGfg;$('signUp').onclick=()=>authAction('signup');$('signIn').onclick=()=>authAction('signin');$('signOut').onclick=async()=>{await supabaseClient.auth.signOut();session=null;updateAuthUI()};
+$('lcImportFile').onchange=async e=>{try{const f=e.target.files[0];if(f)importLifetime(JSON.parse(await f.text()))}catch(err){$('syncStatus').textContent='Import failed: '+err.message}e.target.value=''};
 window.toggle=toggle;load();initAuth();
