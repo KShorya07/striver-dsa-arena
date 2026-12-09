@@ -9,7 +9,7 @@ const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMont
 const record=p=>progress[p.id]||{};
 const isSolved=p=>!!record(p).solved;
 const validUrl=u=>/^https?:\/\//i.test(u||'');
-function save(){localStorage.setItem(STORE,JSON.stringify(progress));localStorage.setItem('striver-arena-extra-v1',JSON.stringify(extraItems));$('persistLabel').textContent=session?'Cloud account connected · saved locally and synced':'Saved on this browser · '+new Date().toLocaleTimeString();if(session)cloudSave();}
+function save(){localStorage.setItem(STORE,JSON.stringify(progress));localStorage.setItem('striver-arena-extra-v1',JSON.stringify(extraItems));$('persistLabel').textContent=session?'Cloud sync on':'Saved on this browser';if(session)cloudSave();}
 let saveTimer=null;
 function cloudSave(){clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{if(!session||!supabaseClient)return;const {error}=await supabaseClient.from('user_progress').upsert({user_id:session.user.id,progress:progress,updated_at:new Date().toISOString()});if(error)$('persistLabel').textContent='Cloud save unavailable';else $('persistLabel').textContent='Cloud sync on'},500)}
 function links(p){const a=[];if(validUrl(p.leetcode))a.push(['LC',p.leetcode]);if(validUrl(p.gfg))a.push(['GFG',p.gfg]);if(validUrl(p.tuf))a.push(['TUF',p.tuf]);if(validUrl(p.video))a.push(['Video',p.video]);return a.map(x=>'<a target="_blank" rel="noopener" href="'+esc(x[1])+'">'+x[0]+'</a>').join(' ')||'<span class="muted">—</span>'}
@@ -20,14 +20,14 @@ function streak(){const days={};Object.values(progress).forEach(v=>{if(v.solved&
 function localDateFrom(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function render(){
  const allItems=[...items,...extraItems];const done=allItems.filter(isSolved).length,pct=allItems.length?Math.round(done/allItems.length*100):0;
- $('total').textContent=allItems.length;$('solved').textContent=done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';
+ $('total').textContent=allItems.length;$('solved').textContent=done;$('streak').textContent=streak()+' days';$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('dailyCount').textContent=Math.min(5,Object.values(progress).filter(v=>v.solved&&v.date===localDate()).length)+' / 5';
  const topics=[...new Set([...items,...extraItems].map(p=>p.module))],old=$('topic').value;$('topic').innerHTML='<option value="">All topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');$('topic').value=old;
  const q=$('search').value.toLowerCase(),topic=$('topic').value,status=$('status').value;
  const rows=[...items,...extraItems].map((p,i)=>({...p,order:i+1})).filter(p=>(!q||(p.title+' '+p.module).toLowerCase().includes(q))&&(!topic||p.module===topic)&&(status==='all'||status==='solved'&&isSolved(p)||status==='todo'&&!isSolved(p)||status==='starred'&&record(p).starred||status==='revision'&&record(p).revision));
  $('loadedCount').textContent=rows.length+' problems';
- $('problemRows').innerHTML=rows.map(p=>'<tr class="'+(isSolved(p)?'is-solved':'')+'"><td>'+p.order+'</td><td><b>'+esc(p.title)+'</b></td><td>'+esc(p.module)+'</td><td>'+esc(p.difficulty||'—')+'</td><td class="links">'+links(p)+'</td><td><input aria-label="Mark solved" type="checkbox" '+(isSolved(p)?'checked':'')+' onchange="toggle(\''+esc(p.id)+'\',\'solved\',this.checked)"></td><td><button class="star '+(record(p).starred?'on':'')+'" onclick="toggle(\''+esc(p.id)+'\',\'starred\','+(!record(p).starred)+')">★</button></td></tr>').join('')||'<tr><td colspan="7">No matching problems.</td></tr>';
+ $('problemRows').innerHTML=rows.map(p=>'<tr class="'+(isSolved(p)?'is-solved':'')+'"><td class="row-number">'+p.order+'</td><td><b>'+esc(p.title)+'</b></td><td><span class="topic-label">'+esc(p.module)+'</span></td><td><span class="difficulty difficulty-'+esc(String(p.difficulty||'').toLowerCase())+'">'+esc(p.difficulty||'—')+'</span></td><td class="links">'+links(p)+'</td><td class="col-done"><input aria-label="Mark '+esc(p.title)+' solved" type="checkbox" '+(isSolved(p)?'checked':'')+' onchange="toggle(\''+esc(p.id)+'\',\'solved\',this.checked)"></td><td class="col-star"><button aria-label="'+(record(p).starred?'Remove star':'Star problem')+'" class="star '+(record(p).starred?'on':'')+'" onclick="toggle(\''+esc(p.id)+'\',\'starred\','+(!record(p).starred)+')">★</button></td></tr>').join('')||'<tr><td colspan="7" class="empty-state">No problems match these filters.</td></tr>';$('problemRows').setAttribute('aria-busy','false');
 }
-async function load(){try{const r=await fetch(DATA_URL);if(!r.ok)throw Error('Question dataset could not be loaded');const d=await r.json();items=d.items||[];if(!items.length)throw Error('Dataset is empty');render()}catch(e){$('problemRows').innerHTML='<tr><td colspan="7">'+esc(e.message)+'</td></tr>';$('loadedCount').textContent='Dataset unavailable'}}
+async function load(){ $('problemRows').setAttribute('aria-busy','true');$('problemRows').innerHTML=Array.from({length:7},()=>'<tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr>').join('');try{const r=await fetch(DATA_URL);if(!r.ok)throw Error('Could not load problems.');const d=await r.json();items=d.items||[];if(!items.length)throw Error('No problems found.');render()}catch(e){$('problemRows').setAttribute('aria-busy','false');$('problemRows').innerHTML='<tr><td colspan="7" class="empty-state">Problem list unavailable. <button class="button button-quiet" id="retryLoad" type="button">Try again</button></td></tr>';$('retryLoad').onclick=load;$('loadedCount').textContent=''}}
 function lcSlug(url){try{return new URL(url).pathname.split('/').filter(Boolean)[1]||''}catch{return ''}}
 function extractAcceptedRows(payload){
  const out=[];
@@ -148,7 +148,7 @@ async function syncGfg(){
 }
 async function initAuth(){
  const c=window.APP_CONFIG||{};
- if(!c.SUPABASE_URL||!c.SUPABASE_ANON_KEY||!window.supabase){$('authStatus').textContent='Not configured. Create a Supabase project, add URL/key to config.js and run supabase/schema.sql.';return}
+ if(!c.SUPABASE_URL||!c.SUPABASE_ANON_KEY||!window.supabase){$('authStatus').textContent='Cloud account unavailable.';return}
  try{
   supabaseClient=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);
   const {data}=await supabaseClient.auth.getSession();session=data.session;updateAuthUI();
@@ -158,7 +158,7 @@ async function initAuth(){
 }
 function updateAuthUI(){
  $('signOut').hidden=!session;$('signIn').hidden=!!session;$('signUp').hidden=!!session;
- $('authStatus').textContent=session?'Signed in · cloud sync enabled':'Not signed in';
+ $('authStatus').textContent=session?'Signed in · cloud sync enabled':'Not signed in';const role=session?.user?.app_metadata?.role;$('adminPanel').hidden=role!=='admin';
 }
 async function cloudLoad(){
  if(!session)return;
@@ -188,14 +188,15 @@ async function authAction(kind){
  finally{buttons.forEach(b=>b.disabled=false)}
 }
 ['search','topic','status'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
-$('export').onclick=()=>{const b=new Blob([JSON.stringify({version:2,progress},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='striver-arena-backup.json';a.click();URL.revokeObjectURL(a.href)};
+function downloadBackup(){const payload={version:2,exportedAt:new Date().toISOString(),progress,extraItems,profiles};const b=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='striver-arena-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('exportStatus').textContent='Backup downloaded.'}
+$('export').onclick=()=>{const solved=Object.values(progress).filter(v=>v.solved).length;$('exportSummary').textContent=solved+' solved marks · '+extraItems.length+' custom questions · sync profiles included';openDialog('exportDialog')};$('downloadExport').onclick=downloadBackup;
 
 $('syncLeetCode').onclick=syncLeetCode;$('syncGfg').onclick=syncGfg;$('addGfgProblem').onclick=addManualGfgQuestion;$('signUp').onclick=()=>authAction('signup');$('signIn').onclick=()=>authAction('signin');$('signOut').onclick=async()=>{await supabaseClient.auth.signOut();session=null;updateAuthUI()};
 $('adminLoad').onclick=loadAdminUsers;
 $('closeUserDetail').onclick=()=>{$('userDetail').hidden=true};
 let adminUsers=[];
 function loadAdminUsers(){
- if(!session){$('adminStatus').textContent='Sign in with an admin account.';return}
+ if(!session||session.user?.app_metadata?.role!=='admin'){$('adminStatus').textContent='Admin access required.';return}
  $('adminStatus').textContent='Loading user directory…';
  supabaseClient.rpc('admin_user_overview').then(({data,error})=>{
   if(error){$('adminStatus').textContent='Admin access unavailable. This account needs the admin role.';return}
