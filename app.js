@@ -102,83 +102,51 @@ function collectGfgRecords(node,out=[]){
  if(!node)return out;
  if(Array.isArray(node)){for(const x of node)collectGfgRecords(x,out);return out}
  if(typeof node==='object'){
-  const title=node.question||node.problemName||node.problem_name||node.title||node.name;
-  const url=node.questionUrl||node.questionURL||node.problemUrl||node.url||node.link||'';
+  const title=node.pname||node.question||node.problemName||node.problem_name||node.title||node.name;
+  const slug=node.slug||node.problemSlug||node.questionSlug||'';
+  const url=node.questionUrl||node.problemUrl||node.url||node.link||(slug?'https://www.geeksforgeeks.org/problems/'+slug+'/':'');
   if(typeof title==='string'&&title.trim().length>2)out.push({title:title.trim(),url:typeof url==='string'?url:'',difficulty:node.difficulty||''});
   for(const v of Object.values(node))if(v&&typeof v==='object')collectGfgRecords(v,out);
  }
  return out;
 }
 function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
-async function fetchGfgSolvedList(username){
- const endpoint='https://geeks-for-geeks-api.vercel.app/'+encodeURIComponent(username);
- const r=await fetch(endpoint,{headers:{Accept:'application/json'}});
- if(!r.ok)throw Error('Solved-list service returned '+r.status);
- const j=await r.json();
- const root=j.solvedStats||j.data?.solvedStats||j.data||j;
- const rows=collectGfgRecords(root);
- const seen=new Set();
- return rows.filter(x=>{const k=norm(x.title);if(!k||seen.has(k))return false;seen.add(k);return true});
-}
-async function fetchGfgStats(username){
- const r=await fetch('https://gfg-stats.tashif.codes/'+encodeURIComponent(username)+'/stats',{headers:{Accept:'application/json'}});
- if(!r.ok)throw Error('GFG stats service returned '+r.status);
- const j=await r.json();
- if(j.status&&j.status!=='success')throw Error(j.message||'GFG stats service could not find this profile');
- return j.data||j;
-}
 function addGfgQuestion(title,url='',difficulty=''){
- const clean=String(title||'').trim(),n=norm(clean);
- if(!n)return false;
+ const clean=String(title||'').trim(),n=norm(clean);if(!n)return false;
  const match=items.find(p=>norm(p.title)===n);
- if(match){
-  if(!isSolved(match)){progress[match.id]={...progress[match.id],solved:true,date:localDate(),source:'gfg-sync'};}
-  return true;
- }
+ if(match){if(!isSolved(match))progress[match.id]={...progress[match.id],solved:true,date:localDate(),source:'gfg-sync'};return true}
  const id='external-gfg-'+n;
- if(!extraItems.some(p=>p.id===id)){
-  extraItems.push({id,title:clean,module:'GeeksforGeeks',difficulty:difficulty||'—',leetcode:'',gfg:validUrl(url)?url:'https://www.geeksforgeeks.org/problems/',tuf:'',video:''});
- }
- progress[id]={...progress[id],solved:true,date:progress[id]?.date||localDate(),source:'gfg-sync'};
- return true;
+ if(!extraItems.some(p=>p.id===id))extraItems.push({id,title:clean,module:'GeeksforGeeks',difficulty:difficulty||'—',leetcode:'',gfg:validUrl(url)?url:'https://www.geeksforgeeks.org/problems/',tuf:'',video:''});
+ progress[id]={...progress[id],solved:true,date:progress[id]?.date||localDate(),source:'gfg-sync'};return true;
 }
 function addManualGfgQuestion(){
  const title=$('gfgProblemTitle').value.trim(),url=$('gfgProblemUrl').value.trim(),difficulty=$('gfgProblemDifficulty').value;
  if(!title){$('syncStatus').textContent='Enter the GFG problem name first.';return}
  if(url&&!validUrl(url)){$('syncStatus').textContent='Enter a valid http/https problem URL, or leave it blank.';return}
- addGfgQuestion(title,url,difficulty);save();render();
- $('gfgProblemTitle').value='';$('gfgProblemUrl').value='';
- $('syncStatus').textContent='Added "'+title+'" to your GFG questions. You can mark it solved/unsolved in the main table.';
+ addGfgQuestion(title,url,difficulty);save();render();$('gfgProblemTitle').value='';$('gfgProblemUrl').value='';
+ $('syncStatus').textContent='Added "'+title+'" to your GFG questions.';
 }
 async function syncGfg(){
  const username=$('gfgUsername').value.trim();
  if(!username){$('syncStatus').textContent='Enter your GeeksforGeeks username first.';return}
  profiles.gfg=username;localStorage.setItem(PROFILE_STORE,JSON.stringify(profiles));
- $('syncStatus').textContent='Fetching your GFG solved questions…';
+ $('syncStatus').textContent='Fetching your GFG solved-problem history securely…';
  try{
-  let rows=[],listError='';
-  try{rows=await fetchGfgSolvedList(username)}catch(e){listError=e.message}
-  if(rows.length){
-   let matched=0,added=0;
-   for(const x of rows){
-    const before=extraItems.length;
-    const match=items.find(p=>norm(p.title)===norm(x.title));
-    const wasSolved=match?isSolved(match):!!progress['external-gfg-'+norm(x.title)]?.solved;
-    addGfgQuestion(x.title,x.url,x.difficulty);
-    if(match){if(!wasSolved)matched++}else if(extraItems.length>before)added++;
-   }
-   save();render();
-   $('syncStatus').textContent='GFG '+username+': fetched '+rows.length+' solved problem names. '+matched+' Striver roadmap matches marked solved; '+added+' GFG-only questions added to your tracker. Existing solved marks were preserved.';
-   return;
+  const c=window.APP_CONFIG||{};
+  if(!c.SUPABASE_URL||!c.SUPABASE_ANON_KEY)throw Error('Supabase configuration is missing');
+  const response=await fetch(c.SUPABASE_URL+'/functions/v1/gfg-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':c.SUPABASE_ANON_KEY},body:JSON.stringify({username})});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(payload.error||payload.message||('GFG sync backend returned '+response.status));
+  const rows=Array.isArray(payload.problems)?payload.problems:[];
+  if(!rows.length)throw Error(payload.error||'GFG returned no individual solved questions.');
+  let matched=0,added=0;
+  for(const x of rows){
+   const title=x.title||x.pname||x.question||'',before=extraItems.length,match=items.find(p=>norm(p.title)===norm(title)),wasSolved=match?isSolved(match):!!progress['external-gfg-'+norm(title)]?.solved;
+   addGfgQuestion(title,x.url||x.questionUrl||'',x.difficulty||'');
+   if(match){if(!wasSolved)matched++}else if(extraItems.length>before)added++;
   }
-  const stats=await fetchGfgStats(username);
-  const total=stats.totalSolved??stats.totalProblemsSolved??'—';
-  const diff=stats.byDifficulty||stats.problemsByDifficulty||{};
-  const breakdown=['school','basic','easy','medium','hard'].filter(k=>diff[k]!=null).map(k=>k+': '+diff[k]).join(', ');
-  $('syncStatus').textContent='GFG profile found: '+total+' total solved'+(breakdown?' ('+breakdown+')':'')+'. However, the public list provider did not return individual question names ('+(listError||'empty solved list')+'). You can still add GFG questions below; they will appear in the main tracker.';
- }catch(e){
-  $('syncStatus').textContent='Could not load GFG profile/question list: '+e.message+'. You can still add GFG questions manually below; they will appear in the main tracker.';
- }
+  save();render();$('syncStatus').textContent='GFG '+username+': fetched '+rows.length+' solved questions. '+matched+' Striver questions matched and '+added+' GFG-only questions added. Existing solved progress was preserved.';
+ }catch(e){$('syncStatus').textContent='GFG sync failed: '+(e.message||'Unknown error')+'. The server-side Supabase function must be deployed once; see the GFG sync setup instructions in the repository README. Manual question addition is available below.'}
 }
 async function initAuth(){
  const c=window.APP_CONFIG||{};
