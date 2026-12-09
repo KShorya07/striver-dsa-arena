@@ -282,3 +282,41 @@ footer{font-size:9px;color:#98a2b1}
 @media(max-width:760px){.topbar{height:auto;min-height:62px;padding:10px 14px;gap:9px}.top-summary{order:3;width:100%;margin:0}.top-actions{margin-left:auto}main{padding:22px 12px 36px}.workspace-heading{gap:12px}.progress-summary{width:100%}.toolbar{gap:6px}.searchbox{flex-basis:100%;max-width:none}.toolbar select{flex:1;min-width:0}.hide-solved{padding:4px 2px}.button-random{margin-left:auto}.table-wrap{max-height:65vh;min-height:280px}td:nth-child(2){min-width:230px}.contest-links{gap:10px}}
 @media(max-width:430px){.top-actions .button{padding:5px 7px;font-size:10px}.top-summary{gap:8px}.top-summary small{font-size:9px}.contest-strip>div:first-child{align-items:flex-start;flex-direction:column;gap:2px}.contest-links a{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Activity dashboard */
+.activity-dashboard{margin:0 0 22px;padding:17px;border:1px solid #dce2ea;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(28,42,62,.025)}
+.activity-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.activity-heading h2{font-size:17px;letter-spacing:-.35px;margin:3px 0}
+.activity-heading p,.activity-card-head p{font-size:10px;color:#8993a2;margin:3px 0 0}
+.activity-total{text-align:right}.activity-total strong{display:block;font-size:19px;color:#26364b;font-variant-numeric:tabular-nums}.activity-total span{font-size:9px;color:#8993a2}
+.activity-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(210px,1fr);gap:10px}
+.activity-card{min-width:0;padding:13px;border:1px solid #e5e9ef;border-radius:6px;background:#fcfdfe}
+.heatmap-card{grid-column:1/-1}
+.activity-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.activity-card h3{font-size:11px;margin:0;color:#35445a}
+.heat-legend{display:flex;align-items:center;gap:4px;color:#8993a2;font-size:9px;white-space:nowrap}
+.heatmap-scroll{overflow-x:auto;padding-bottom:4px}
+.heatmap-months{display:grid;grid-template-columns:repeat(53,11px);gap:3px;margin:0 0 5px 25px;height:12px;color:#8792a1;font-size:8px}
+.heatmap-months span{white-space:nowrap}
+.heatmap-body{display:flex;gap:7px}
+.heatmap-days{display:grid;grid-template-rows:repeat(7,11px);gap:3px;width:18px;flex:none;color:#8792a1;font-size:8px}
+.heatmap-days span{line-height:11px}
+.heatmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px;min-width:max-content}
+.heat-cell{display:inline-block;width:11px;height:11px;border-radius:2px;background:#edf0f3}
+.heatmap .heat-cell{width:11px;height:11px}
+.heat-cell.level-0{background:#edf0f3}.heat-cell.level-1{background:#f4d9b9}.heat-cell.level-2{background:#eeb979}.heat-cell.level-3{background:#df954d}.heat-cell.level-4{background:#c87529}
+.heatmap-foot{display:flex;justify-content:space-between;margin-top:8px;color:#8c96a4;font-size:9px}
+.daily-total{font-size:17px;font-weight:750;color:#c87529;font-variant-numeric:tabular-nums}
+.daily-chart{height:112px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));align-items:end;gap:5px;padding:5px 1px 0;border-bottom:1px solid #e6eaf0}
+.daily-bar-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
+.daily-bar-value{height:10px;font-size:8px;color:#8792a1}
+.daily-bar{width:min(100%,13px);min-height:3px;border-radius:3px 3px 0 0;background:#df954d}
+.daily-bar-wrap small{font-size:8px;color:#8993a2;margin-bottom:-15px}
+.daily-chart-legend{display:flex;justify-content:space-between;margin-top:19px;color:#9aa3af;font-size:8px}
+.insight-card{display:flex;flex-direction:column;gap:0}
+.insight-card h3{margin-bottom:9px}
+.insight-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf0f3;font-size:10px;color:#7b8797}
+.insight-row strong{color:#35445a;font-size:10px;font-variant-numeric:tabular-nums}
+.activity-note{font-size:9px;line-height:1.5;color:#9aa3af;margin:10px 0 0}
+@media(max-width:760px){.activity-dashboard{padding:12px}.activity-grid{grid-template-columns:1fr}.heatmap-card{grid-column:auto}.activity-card{padding:11px}.activity-heading{align-items:flex-start}.heatmap-months{grid-template-columns:repeat(53,10px);gap:3px}.heatmap{grid-auto-columns:10px;grid-template-rows:repeat(7,10px)}.heat-cell,.heatmap .heat-cell{width:10px;height:10px}}
