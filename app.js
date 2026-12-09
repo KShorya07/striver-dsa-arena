@@ -4,6 +4,17 @@ const PROFILE_STORE='striver-arena-profiles-v1';
 let profiles=JSON.parse(localStorage.getItem(PROFILE_STORE)||'{"leetcode":"","gfg":""}');
 let items=[], extraItems=JSON.parse(localStorage.getItem('striver-arena-extra-v1')||'[]'), progress=JSON.parse(localStorage.getItem(STORE)||'{}'), supabaseClient=null, session=null;
 const $=id=>document.getElementById(id);
+
+const THEME_STORE='striver-arena-theme-v1';
+function applyTheme(theme){
+ const chosen=theme==='light'?'light':'dark';
+ document.documentElement.dataset.theme=chosen;
+ localStorage.setItem(THEME_STORE,chosen);
+ const button=$('themeToggle');
+ if(button){button.textContent=chosen==='dark'?'☀ Light':'☾ Dark';button.setAttribute('aria-label',chosen==='dark'?'Switch to light mode':'Switch to dark mode');}
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=chosen==='dark'?'#0D1117':'#F6F8FA';
+}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const record=p=>progress[p.id]||{};
@@ -263,6 +274,8 @@ function showUserDetails(index){
 }
 
 window.toggle=toggle;
+applyTheme(localStorage.getItem(THEME_STORE)||'dark');
+$('themeToggle')?.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
  document.addEventListener('DOMContentLoaded',()=>{});
  if($('lcUsername'))$('lcUsername').value=profiles.leetcode||'';
  if($('gfgUsername'))$('gfgUsername').value=profiles.gfg||'';
