@@ -320,3 +320,58 @@ footer{font-size:9px;color:#98a2b1}
 .insight-row strong{color:#35445a;font-size:10px;font-variant-numeric:tabular-nums}
 .activity-note{font-size:9px;line-height:1.5;color:#9aa3af;margin:10px 0 0}
 @media(max-width:760px){.activity-dashboard{padding:12px}.activity-grid{grid-template-columns:1fr}.heatmap-card{grid-column:auto}.activity-card{padding:11px}.activity-heading{align-items:flex-start}.heatmap-months{grid-template-columns:repeat(53,10px);gap:3px}.heatmap{grid-auto-columns:10px;grid-template-rows:repeat(7,10px)}.heat-cell,.heatmap .heat-cell{width:10px;height:10px}}
+
+
+/* Readability pass: increase type scale across the workspace */
+body{font-size:15px}
+.brand-name{font-size:16px}
+.arena-nav a{font-size:14px}
+.top-summary strong{font-size:15px}
+.top-summary small{font-size:12px}
+.top-actions .button{font-size:13px;min-height:36px;padding:7px 12px}
+.eyebrow{font-size:11px;letter-spacing:1.1px}
+h1{font-size:29px}
+.workspace-heading p{font-size:13px}
+.progress-line{font-size:12px}
+.progress-line strong{font-size:14px}
+.progress-caption{font-size:11px}
+.contest-strip strong{font-size:13px}
+.contest-strip span{font-size:12px}
+.contest-links a{font-size:12px}
+.searchbox input{font-size:13px}
+.toolbar select{font-size:12px}
+.hide-solved{font-size:12px}
+.button-random{font-size:12px}
+.result-count{font-size:12px}
+table{font-size:13px}
+th{font-size:11px;height:40px}
+td{font-size:13px;height:46px}
+.topic-label{font-size:12px}
+.difficulty{font-size:11px;min-height:21px}
+.links a{font-size:11px;height:23px;min-width:30px}
+.empty-state{font-size:14px}
+footer{font-size:11px}
+.activity-heading h2{font-size:20px}
+.activity-heading p,.activity-card-head p{font-size:12px}
+.activity-total strong{font-size:22px}
+.activity-total span{font-size:11px}
+.activity-card h3{font-size:13px}
+.heat-legend{font-size:11px}
+.heatmap-months{font-size:10px}
+.heatmap-days{font-size:10px}
+.heatmap-foot{font-size:11px}
+.daily-total{font-size:19px}
+.daily-bar-value{font-size:10px}
+.daily-bar-wrap small{font-size:10px}
+.daily-chart-legend{font-size:10px}
+.insight-row{font-size:12px}
+.insight-row strong{font-size:12px}
+.activity-note{font-size:11px}
+.dialog-head h2{font-size:19px}
+@media(max-width:760px){
+ body{font-size:14px}
+ h1{font-size:26px}
+ .top-actions .button{font-size:12px}
+ .top-summary small{font-size:11px}
+ td{font-size:12px}
+}
