@@ -265,24 +265,11 @@ function showUserDetails(index){
 
 window.toggle=toggle;
 
-const themeStore='striver-arena-theme-v1';
-function applyTheme(theme){
- document.documentElement.dataset.theme=theme;
- const dark=theme==='dark',button=$('themeToggle');
- if(button){button.textContent=dark?'☀ Light':'🌙 Dark';button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}
- const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=dark?'#0d1117':'#f6f8fa';
+const themeStore="striver-arena-theme-v1";
+function applyTheme(){
+ document.documentElement.dataset.theme="light";
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ if(themeMeta)themeMeta.content="#f6f8fa";
+ try{localStorage.removeItem(themeStore)}catch(e){}
 }
-applyTheme(localStorage.getItem(themeStore)==='dark'?'dark':'light');
-$('themeToggle')?.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem(themeStore,next);applyTheme(next)});
-
- if($('lcUsername'))$('lcUsername').value=profiles.leetcode||'';
- if($('gfgUsername'))$('gfgUsername').value=profiles.gfg||'';
- load();initAuth();
-
-
-function openDialog(id){const dialog=$(id);if(dialog&&!dialog.open)dialog.showModal()}
-function closeDialog(id){const dialog=$(id);if(dialog?.open)dialog.close()}
-$('syncOpen').addEventListener('click',()=>openDialog('syncDialog'));
-$('cloudOpen').addEventListener('click',()=>openDialog('accountDialog'));
-document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>closeDialog(button.dataset.close)));
-document.querySelectorAll('.app-dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()}));
+applyTheme();
