@@ -270,6 +270,34 @@ async function authAction(kind){
 ['search','topic','status','difficulty','hideSolved'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 $('randomPick').addEventListener('click',()=>{const candidates=[...items,...extraItems].filter(p=>!isSolved(p));if(!candidates.length){$('loadedCount').textContent='Everything is solved — great work!';return}const p=candidates[Math.floor(Math.random()*candidates.length)];$('search').value=p.title;$('topic').value='';$('status').value='all';$('difficulty').value='';$('hideSolved').checked=false;render();$('problemRows').querySelector('tr')?.scrollIntoView({behavior:'smooth',block:'center'});});
 $('activityHeatmap').addEventListener('click',event=>{const cell=event.target.closest('[data-activity-date]');if(cell)showActivityDay(cell.dataset.activityDate)});
+function openDialog(id){
+ const dialog=$(id);
+ if(!dialog)return;
+ if(typeof dialog.showModal==='function'){
+  if(!dialog.open)dialog.showModal();
+ }else{
+  dialog.setAttribute('open','');
+ }
+}
+function closeDialog(id){
+ const dialog=$(id);
+ if(!dialog)return;
+ if(typeof dialog.close==='function'&&dialog.open)dialog.close();
+ else dialog.removeAttribute('open');
+}
+$('syncOpen').addEventListener('click',()=>openDialog('syncDialog'));
+$('cloudOpen').addEventListener('click',()=>{
+ openDialog('accountDialog');
+ if(!supabaseClient)$('authStatus').textContent='Connecting to cloud account…';
+});
+document.querySelectorAll('[data-close]').forEach(button=>{
+ button.addEventListener('click',()=>closeDialog(button.dataset.close));
+});
+document.querySelectorAll('dialog.app-dialog').forEach(dialog=>{
+ dialog.addEventListener('click',event=>{
+  if(event.target===dialog)closeDialog(dialog.id);
+ });
+});
 function downloadBackup(){const payload={version:2,exportedAt:new Date().toISOString(),progress,extraItems,profiles};const b=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='striver-arena-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('exportStatus').textContent='Backup downloaded.'}
 $('export').onclick=()=>{const solved=Object.values(progress).filter(v=>v.solved).length;$('exportSummary').textContent=solved+' solved marks · '+extraItems.length+' custom questions · sync profiles included';openDialog('exportDialog')};$('downloadExport').onclick=downloadBackup;
 
