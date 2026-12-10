@@ -1,8 +1,20 @@
 const DATA_URL='data/striver-a2z-474.json';
 const STORE='striver-arena-progress-v2', START='2026-12-10';
 const PROFILE_STORE='striver-arena-profiles-v1';
-let profiles=JSON.parse(localStorage.getItem(PROFILE_STORE)||'{"leetcode":"","gfg":""}');
-let items=[], extraItems=JSON.parse(localStorage.getItem('striver-arena-extra-v1')||'[]'), progress=JSON.parse(localStorage.getItem(STORE)||'{}'), supabaseClient=null, session=null;
+function readStore(key,fallback){
+ try{
+  const raw=localStorage.getItem(key);
+  return raw===null?fallback:JSON.parse(raw);
+ }catch(error){
+  console.warn('Striver DSA Arena: could not read local storage key',key,error);
+  return fallback;
+ }
+}
+let profiles=readStore(PROFILE_STORE,{leetcode:'',gfg:''});
+if(!profiles||typeof profiles!=='object'||Array.isArray(profiles))profiles={leetcode:'',gfg:''};
+let items=[], extraItems=readStore('striver-arena-extra-v1',[]), progress=readStore(STORE,{}), supabaseClient=null, session=null;
+if(!Array.isArray(extraItems))extraItems=[];
+if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
 const $=id=>document.getElementById(id);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -299,8 +311,16 @@ function applyTheme(){
 }
 applyTheme();
 
-// Start the application after all page elements and handlers are ready.
-document.addEventListener('DOMContentLoaded',()=>{
+// Start once whether this script loads before or after DOMContentLoaded.
+let appStarted=false;
+function startApp(){
+ if(appStarted)return;
+ appStarted=true;
  load();
- initAuth();
-},{once:true});
+ try{initAuth()}catch(error){console.error('Striver DSA Arena: account initialization failed',error)}
+}
+if(document.readyState==='loading'){
+ document.addEventListener('DOMContentLoaded',startApp,{once:true});
+}else{
+ startApp();
+}
