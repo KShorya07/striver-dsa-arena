@@ -70,7 +70,32 @@ function render(){
  $('loadedCount').textContent=rows.length+' problems';
  $('problemRows').innerHTML=rows.map(p=>'<tr class="'+(isSolved(p)?'is-solved':'')+'"><td class="row-number">'+p.order+'</td><td><b>'+esc(p.title)+'</b></td><td><span class="topic-label">'+esc(p.module)+'</span></td><td><span class="difficulty difficulty-'+esc(String(p.difficulty||'').toLowerCase())+'">'+esc(p.difficulty||'—')+'</span></td><td class="links">'+links(p)+'</td><td class="col-done"><input aria-label="Mark '+esc(p.title)+' solved" type="checkbox" '+(isSolved(p)?'checked':'')+' onchange="toggle(\''+esc(p.id)+'\',\'solved\',this.checked)"></td><td class="col-star"><button aria-label="'+(record(p).starred?'Remove star':'Star problem')+'" class="star '+(record(p).starred?'on':'')+'" onclick="toggle(\''+esc(p.id)+'\',\'starred\','+(!record(p).starred)+')">★</button></td><td class="col-revision"><button aria-label="Toggle revision" class="revision-btn '+(record(p).revision?'on':'')+'" onclick="toggle(\''+esc(p.id)+'\',\'revision\','+(!record(p).revision)+')">↻</button></td></tr>').join('')||'<tr><td colspan="8" class="empty-state">No problems match these filters.</td></tr>';$('problemRows').setAttribute('aria-busy','false');
 }
-async function load(){ $('problemRows').setAttribute('aria-busy','true');$('problemRows').innerHTML=Array.from({length:7},()=>'<tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr>').join('');try{const r=await fetch(DATA_URL);if(!r.ok)throw Error('Could not load problems.');const d=await r.json();items=d.items||[];if(!items.length)throw Error('No problems found.');render()}catch(e){$('problemRows').setAttribute('aria-busy','false');$('problemRows').innerHTML='<tr><td colspan="7" class="empty-state">Problem list unavailable. <button class="button button-quiet" id="retryLoad" type="button">Try again</button></td></tr>';$('retryLoad').onclick=load;$('loadedCount').textContent=''}}
+async function load(){
+ const body=$('problemRows');body.setAttribute('aria-busy','true');
+ body.innerHTML=Array.from({length:7},()=>'<tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr>').join('');
+ $('loadedCount').textContent='Loading questions…';
+ let lastError;
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const response=await fetch(new URL(DATA_URL,document.baseURI).href,{cache:'no-store',headers:{Accept:'application/json'}});
+   if(!response.ok)throw Error('Question data request failed ('+response.status+').');
+   const data=await response.json();
+   if(!data||!Array.isArray(data.items)||!data.items.length)throw Error('Question data is empty or has an invalid format.');
+   items=data.items.filter(p=>p&&p.id!=null&&typeof p.title==='string'&&p.title.trim());
+   if(!items.length)throw Error('No valid questions were found in the dataset.');
+   render();
+   return;
+  }catch(error){
+   lastError=error;
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));
+  }
+ }
+ body.setAttribute('aria-busy','false');
+ body.innerHTML='<tr><td colspan="8" class="empty-state">Questions could not be loaded. Check your connection and retry. <button class="button button-quiet" id="retryLoad" type="button">Retry loading</button></td></tr>';
+ $('retryLoad').onclick=load;
+ $('loadedCount').textContent='Question list unavailable';
+ console.error('Striver DSA Arena: question loading failed',lastError);
+}
 function lcSlug(url){try{return new URL(url).pathname.split('/').filter(Boolean)[1]||''}catch{return ''}}
 function extractAcceptedRows(payload){
  const out=[];
@@ -273,3 +298,9 @@ function applyTheme(){
  try{localStorage.removeItem(themeStore)}catch(e){}
 }
 applyTheme();
+
+// Start the application after all page elements and handlers are ready.
+document.addEventListener('DOMContentLoaded',()=>{
+ load();
+ initAuth();
+},{once:true});
