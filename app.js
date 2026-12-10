@@ -34,7 +34,7 @@ function localDateFrom(d){return [d.getFullYear(),String(d.getMonth()+1).padStar
 
 function activityCounts(){
  const counts={};
- Object.values(progress).forEach(v=>{if(v?.solved&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v.date||''))counts[v.date]=(counts[v.date]||0)+1});
+ Object.values(progress).forEach(v=>{if(v?.solved&&/^\d{4}-\d{2}-\d{2}$/.test(v.date||''))counts[v.date]=(counts[v.date]||0)+1});
  return counts;
 }
 function renderActivity(){
